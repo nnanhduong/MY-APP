@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BATCH_TICKET · QM · QA-QC_MANAGER</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  :root{--bg:#f4f5f7;--card:#fff;--ink:#1d2430;--mute:#6b7585;--line:#dfe3ea;--acc:#1f4e9c;--acc2:#163a75;--ok:#1b7a3d;--err:#b3261e;--warnbg:#ffc7ce;--warnfg:#9c0006}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+  .tabbar{position:sticky;top:0;z-index:50;display:flex;gap:4px;padding:8px 16px 0;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
+  .tabbtn{font:inherit;font-weight:600;font-size:14px;padding:9px 18px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:#eef1f6;color:var(--mute);cursor:pointer;white-space:nowrap}
+  .tabbtn:hover{background:#e3e9f4}
+  .tabbtn.active{background:var(--bg);color:var(--acc2);position:relative;top:1px;border-color:var(--line)}
+#tab-bt .wrap{max-width:960px;margin:0 auto;padding:20px 16px 40px}
+#tab-bt h1{font-size:20px;margin:0 0 2px;color:var(--acc2)}
+#tab-bt .sub{color:var(--mute);margin:0 0 16px;font-size:13px}
+#tab-bt .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+#tab-bt .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:0 0 10px}
+#tab-bt .row{display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+#tab-bt .row label{width:150px;font-weight:600;font-size:14px}
+#tab-bt .fname{flex:1;min-width:180px;padding:7px 10px;background:#f7f8fa;border:1px dashed var(--line);border-radius:6px;font-size:13px;word-break:break-all}
+#tab-bt .fname.ok{border-style:solid;border-color:#bfe0c9;background:#f2fbf5}
+#tab-bt input[type=text],#tab-bt select{padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;width:260px;max-width:100%}
+#tab-bt input[type=text]:focus,#tab-bt select:focus{outline:2px solid #9db8e6;border-color:var(--acc)}
+#tab-bt button{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+#tab-bt button:hover{background:#f0f3f8}
+#tab-bt button.primary{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+#tab-bt button.primary:hover{background:var(--acc2)}
+#tab-bt .scroll{overflow-x:auto}
+#tab-bt table{border-collapse:collapse;width:100%;margin:8px 0 14px}
+#tab-bt th,#tab-bt td{border:1px solid var(--line);padding:5px 8px;text-align:left;font-size:13.5px;vertical-align:top}
+#tab-bt td.h{background:#e8eefa;font-weight:600}
+#tab-bt .info{font-size:14px;margin:4px 0}
+#tab-bt h3{font-size:13.5px;margin:12px 0 0;color:var(--acc2)}
+#tab-bt .msg{margin-top:10px;font-size:14px}
+#tab-bt .msg.ok{color:var(--ok)}
+#tab-bt .msg.err{color:var(--err)}
+#tab-bt .msg.warn{color:#8a5a00}
+#tab-bt .hint{font-size:12.5px;color:var(--mute);margin-top:6px}
+#tab-bt td.r,#tab-bt th.r{text-align:right;font-variant-numeric:tabular-nums}
+#tab-bt tr.tot td{background:#e8eefa;font-weight:700}
+#tab-bt .pbar{display:inline-block;height:8px;background:var(--acc);border-radius:4px;vertical-align:middle;margin-left:8px;min-width:1px}
+#tab-bt input[type=file]{display:none}
+#tab-qm .wrap{max-width:860px;margin:0 auto;padding:20px 16px 40px}
+#tab-qm h1{font-size:20px;margin:0 0 2px;color:var(--acc2)}
+#tab-qm .sub{color:var(--mute);margin:0 0 16px;font-size:13px}
+#tab-qm .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+#tab-qm .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:0 0 10px}
+#tab-qm .row{display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+#tab-qm .row label{width:150px;font-weight:600;font-size:14px}
+#tab-qm .fname{flex:1;min-width:180px;padding:7px 10px;background:#f7f8fa;border:1px dashed var(--line);border-radius:6px;font-size:13px;word-break:break-all}
+#tab-qm .fname.ok{border-style:solid;border-color:#bfe0c9;background:#f2fbf5}
+#tab-qm input[type=text]{padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;width:260px}
+#tab-qm input[type=text]:focus{outline:2px solid #9db8e6;border-color:var(--acc)}
+#tab-qm button{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+#tab-qm button:hover{background:#f0f3f8}
+#tab-qm button.primary{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+#tab-qm button.primary:hover{background:var(--acc2)}
+#tab-qm table{border-collapse:collapse;width:100%;margin-top:8px}
+#tab-qm th,#tab-qm td{border:1px solid var(--line);padding:6px 10px;text-align:left;font-size:14px}
+#tab-qm th{background:#f0f3f8}
+#tab-qm td.n{text-align:center;width:110px}
+#tab-qm .info{font-size:14px;margin:4px 0}
+#tab-qm .msg{margin-top:10px;font-size:14px}
+#tab-qm .msg.ok{color:var(--ok)}
+#tab-qm .msg.err{color:var(--err)}
+#tab-qm .msg.warn{color:#8a5a00}
+#tab-qm .hint{font-size:12.5px;color:var(--mute);margin-top:6px}
+#tab-qm input[type=file]{display:none}
+#tab-qa{--bg:#f4f6f9;--card:#fff;--text:#1c2430;--muted:#657084;--line:#dde3ec;--accent:#1d6fd6;--accent-t:#fff;--bad:#c62828;--bad-bg:#fdecec;--good:#2e7d32;--good-bg:#e8f5e9;--warn-bg:#fff6df;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:calc(100vh - 44px)}
+@media (prefers-color-scheme:dark){#tab-qa{--bg:#12161c;--card:#1b2129;--text:#e6ebf2;--muted:#93a0b4;--line:#2d3744;--accent:#5aa2f5;--accent-t:#0b1522;--bad:#ff8a80;--bad-bg:#3a1f22;--good:#81c784;--good-bg:#1d3322;--warn-bg:#3a3118;}}
+#tab-qa main{max-width:980px;margin:0 auto;padding:14px}
+#tab-qa h1{font-size:19px;margin:6px 0 12px}
+#tab-qa h2{font-size:16px;margin:0 0 10px}
+#tab-qa h3{font-size:14px;margin:0 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+#tab-qa .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+#tab-qa .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#tab-qa label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
+#tab-qa input,#tab-qa select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+#tab-qa button{padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font:inherit;cursor:pointer}
+#tab-qa button.pri{background:var(--accent);color:var(--accent-t);border-color:var(--accent);font-weight:600}
+#tab-qa .msg{font-size:13px;color:var(--muted);margin-top:8px}
+#tab-qa .msg.err{color:var(--bad)}
+#tab-qa .msg.ok{color:var(--good)}
+#tab-qa .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){#tab-qa .grid2{grid-template-columns:1fr}}
+#tab-qa .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+#tab-qa .kv div{background:var(--bg);border-radius:8px;padding:8px 10px}
+#tab-qa .kv small{display:block;color:var(--muted);font-size:12px}
+#tab-qa .kv b{font-size:15px;word-break:break-word}
+#tab-qa .scroll{overflow-x:auto}
+#tab-qa table{border-collapse:collapse;width:100%;font-size:14px}
+#tab-qa th,#tab-qa td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+#tab-qa th{color:var(--muted);font-weight:600;font-size:12px}
+#tab-qa td.num{text-align:right}
+#tab-qa .bad{background:var(--bad-bg);color:var(--bad);font-weight:700}
+#tab-qa .good{color:var(--good)}
+#tab-qa .nospec{color:var(--muted)}
+#tab-qa .blist{display:grid;gap:6px;max-height:300px;overflow:auto;margin-top:8px}
+#tab-qa .bitem{display:flex;justify-content:space-between;gap:8px;text-align:left;width:100%;padding:9px 11px}
+#tab-qa .bitem.sel{border-color:var(--accent);outline:2px solid var(--accent)}
+#tab-qa .tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--good-bg);color:var(--good);white-space:nowrap}
+#tab-qa .tag.bad{background:var(--bad-bg);color:var(--bad)}
+#tab-qa .adj{white-space:pre-wrap;background:var(--warn-bg);border-radius:8px;padding:9px 11px;min-height:40px;margin-bottom:8px}
+#tab-qa .adj small{display:block;color:var(--muted);font-size:12px}
+#tab-qa .oos li{margin:4px 0}
+#tab-qa .hide{display:none}
+#tab-qc{--bg:#f4f5f7;--card:#fff;--text:#1d2430;--muted:#6b7585;--line:#dfe3ea;color:var(--ink);font-size:15px}
+#tab-qc .wrap{max-width:none;margin:0;padding:0}
+#tab-qc label{margin:0;color:inherit}
+#tab-qc input[type=checkbox]{width:auto;padding:0}
+#tab-qc .sub{color:var(--mute);margin:0 0 16px;font-size:13px}
+#tab-qc .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+#tab-qc .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:0 0 10px}
+#tab-qc .row{display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+#tab-qc .row label{width:150px;font-weight:600;font-size:14px}
+#tab-qc .fname{flex:1;min-width:180px;padding:7px 10px;background:#f7f8fa;border:1px dashed var(--line);border-radius:6px;font-size:13px;word-break:break-all}
+#tab-qc .fname.ok{border-style:solid;border-color:#bfe0c9;background:#f2fbf5}
+#tab-qc input[type=text]{padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;width:260px}
+#tab-qc input[type=text]:focus{outline:2px solid #9db8e6;border-color:var(--acc)}
+#tab-qc button{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+#tab-qc button:hover{background:#f0f3f8}
+#tab-qc button.primary{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+#tab-qc button.primary:hover{background:var(--acc2)}
+#tab-qc button:disabled{opacity:.5;cursor:not-allowed}
+#tab-qc .info{font-size:14px;margin:4px 0}
+#tab-qc .msg{margin-top:10px;font-size:14px}
+#tab-qc .msg.ok{color:var(--ok)}
+#tab-qc .msg.err{color:var(--err)}
+#tab-qc .msg.warn{color:#8a5a00}
+#tab-qc .hint{font-size:12.5px;color:var(--mute);margin-top:6px}
+#tab-qc input[type=file]{display:none}
+#tab-qc .chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+#tab-qc .tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0 8px}
+#tab-qc .scroll{overflow:auto;max-height:68vh;border:1px solid var(--line);border-radius:6px}
+#tab-qc table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+#tab-qc th,#tab-qc td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 9px;font-size:13px;white-space:nowrap;text-align:center;background:#fff}
+#tab-qc th{position:sticky;top:0;z-index:2;background:#e8eef9;color:var(--acc2);white-space:pre-line;font-weight:700;max-width:220px}
+#tab-qc td.l{text-align:left}
+#tab-qc tr:hover td{background:#f4f8ff}
+#tab-qc td.bad{background:var(--warnbg)!important;color:var(--warnfg)}
+#tab-qc td.idx,#tab-qc th.idx{color:var(--mute);width:40px;position:sticky;left:0;z-index:1;background:#f7f8fa}
+#tab-qc th.idx{z-index:3;background:#e8eef9}
+#tab-qc table.st{width:auto;min-width:0;margin-top:8px}
+#tab-qc table.st th{position:static;background:#f0f3f8;color:var(--ink);max-width:none}
+#tab-qc table.st td,#tab-qc table.st th{padding:4px 10px}
+#tab-qc .big{font-size:12.5px;color:var(--mute)}
+
+#tab-qa #tab-bt th,#tab-qa #tab-bt td{white-space:normal}
+#tab-qa #tab-bt h3{text-transform:none;letter-spacing:0;color:var(--acc2);font-size:13.5px;margin:12px 0 0}
+#tab-qa #tab-bt .row label{display:inline-block;width:150px}
+#tab-qa #tab-bt input[type=text]{width:260px}
+@media (prefers-color-scheme:dark){#tab-qa #tab-bt{--ink:#e6ebf2;--mute:#93a0b4;--acc2:#8ab4f8}#tab-qa #tab-bt td.h,#tab-qa #tab-bt tr.tot td{background:#2a3446}#tab-qa #tab-bt .fname{background:#222a35}}
+</style>
+</head>
+<body>
+<nav class="tabbar">
+<button type="button" class="tabbtn" data-tab="qm">QM_APP</button>
+<button type="button" class="tabbtn active" data-tab="qa">QA-QC_MANAGER</button>
+</nav>
+<section id="tab-qm" class="tabpane" hidden>
+<div class="wrap">
+  <h1>QM APP – Điền Batch Record từ file DATA</h1>
+  <p class="sub">Nhập Mã SP + Batch → lấy thông tin từ file DATA → điền vào file QM (Word). Chạy hoàn toàn trên máy bạn, không gửi dữ liệu đi đâu.</p>
+
+  <div class="card">
+    <h2>1. Nạp file</h2>
+    <div class="row">
+      <label>Thư mục mặc định</label>
+      <div class="fname" id="qm_folderName">Chưa chọn</div>
+      <button id="qm_btnFolder">Chọn thư mục…</button>
+      <button id="qm_btnReconnect" style="display:none">Kết nối lại</button>
+    </div>
+    <div class="row">
+      <label>File DATA (.xlsm)</label>
+      <div class="fname" id="qm_dataName">Chưa có</div>
+      <button id="qm_btnData">Chọn file…</button>
+    </div>
+    <div class="row">
+      <label>File QM (.docx)</label>
+      <div class="fname" id="qm_qmName">Chưa có</div>
+      <button id="qm_btnQM">Chọn file…</button>
+    </div>
+    <input type="file" id="qm_fileData" accept=".xlsm,.xlsx">
+    <input type="file" id="qm_fileQM" accept=".docx">
+    <div class="hint">Chọn thư mục mặc định một lần (Chrome/Edge): app tự tìm file có chữ “DATA” (.xlsm) và “QM” (.docx), và nhớ cho các lần sau. File kết quả lưu vào thư mục con <b>QM_output</b>.</div>
+  </div>
+
+  <div class="card">
+    <h2>2. Nhập thông tin</h2>
+    <div class="row"><label>Mã SP (Code)</label><input type="text" id="qm_code" autocomplete="off" placeholder="vd: 1121201"></div>
+    <div class="row"><label>Batch</label><input type="text" id="qm_batch" autocomplete="off" placeholder="vd: 060Y-1028"></div>
+    <div class="row"><label>Start Date</label><input type="text" id="qm_date" autocomplete="off" placeholder="dd/mm/yyyy"></div>
+    <div class="row">
+      <button id="qm_btnProd">Lấy Batch/Code từ sheet PRODUCTION</button>
+      <button id="qm_btnPreview">Xem trước</button>
+      <button id="qm_btnGen" class="primary">TẠO FILE QM</button>
+    </div>
+    <div class="msg" id="qm_msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>3. Xem trước dữ liệu sẽ điền</h2>
+    <div class="info" id="qm_pvInfo">—</div>
+    <table id="qm_pvTable" style="display:none">
+      <thead><tr><th>Chỉ tiêu (Word)</th><th class="n">Cận dưới</th><th class="n">Cận trên</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+</section>
+<section id="tab-qa" class="tabpane">
+<main>
+<h1>Tra cứu QC Check theo mã sản phẩm / batch</h1>
+
+<section class="card" id="p1">
+  <h2>Phần 1: Nạp file</h2>
+  <div class="row">
+    <button class="pri" id="btnDir">Chọn thư mục mặc định</button>
+    <button id="btnReopen" class="hide">Mở lại thư mục đã lưu</button>
+    <button id="btnFile">Chọn file Excel</button>
+    <input type="file" id="fileIn" accept=".xlsm,.xlsx,.xls" class="hide">
+  </div>
+  <label for="fileSel" id="fileSelLbl" class="hide">File trong thư mục</label>
+  <select id="fileSel" class="hide"></select>
+  <div class="msg" id="loadMsg">Chưa nạp file.</div>
+</section>
+
+<section class="card" id="p2">
+  <h2>Phần 2: Nhập thông tin</h2>
+  <div class="grid2">
+    <div><label for="code">Mã sản phẩm (ví dụ 1121201)</label><input id="code" inputmode="numeric" autocomplete="off" placeholder="1121201"></div>
+    <div><label for="batch">Batch (ví dụ 060Y-1024)</label><input id="batch" autocomplete="off" placeholder="Lọc theo batch"></div>
+  </div>
+  <div class="msg" id="listMsg"></div>
+  <div class="blist" id="blist"></div>
+  <div class="row" style="margin-top:10px"><button class="pri" id="btnPrev">Xem trước</button></div>
+  <div class="msg" id="prevMsg"></div>
+</section>
+
+<div id="out" class="hide">
+  <section class="card" id="p3">
+    <h2>Phần 3: Xem dữ liệu</h2>
+    <div id="m1"></div>
+    <div id="m2" style="margin-top:16px"></div>
+    <div id="m3" style="margin-top:16px"></div>
+  </section>
+  <section class="card" id="p4">
+    <h2>Phần 4: Spec và out of spec</h2>
+    <div id="s1"></div>
+    <div id="s2" style="margin-top:16px"></div>
+  </section>
+</div>
+
+<section class="card" id="p5">
+  <h2>Phần 5: Tra cứu nhanh sheet “QC Check” (445730)</h2>
+<div id="tab-qc">
+<div class="wrap">
+  <p class="sub">Dùng chung file đã nạp ở Phần 1 và Mã SP / Batch nhập ở Phần 2: nhập là tự tra cứu toàn bộ dữ liệu sheet QC Check của code đó, rồi có thể xuất Excel đúng định dạng sheet gốc.</p>
+  <div class="row">
+    <label>File đang dùng</label>
+    <div class="fname" id="qc_dataName">Chưa có (nạp ở Phần 1)</div>
+    <button id="qc_btnExport" class="primary" disabled>XUẤT FILE EXCEL</button>
+  </div>
+  <div class="msg" id="qc_msg"></div>
+
+  <div class="card">
+    <h2>Xem trước dữ liệu</h2>
+    <div class="info" id="qc_pvInfo">—</div>
+    <div class="tools" id="qc_pvTools" style="display:none">
+      <label class="chk"><input type="checkbox" id="qc_hideEmpty" checked> Ẩn cột không có dữ liệu</label>
+      <span class="big">Ô <b style="color:var(--warnfg);background:var(--warnbg);padding:0 4px">đỏ</b> = NPIRI Backgr. &gt; 2.4 (giống quy tắc trong sheet gốc)</span>
+    </div>
+    <div class="scroll" id="qc_pvWrap" style="display:none"><table id="qc_pvTable"><thead></thead><tbody></tbody></table></div>
+    <div id="qc_pvStats"></div>
+  </div>
+</div>
+</div>
+</section>
+
+<div id="tab-bt">
+<section class="card" id="p6">
+  <h2>Phần 6: Xem trước công thức (Batch Ticket)</h2>
+  <div class="info" id="bt_ctx">—</div>
+  <div class="row">
+    <label>Thư mục công thức</label>
+    <div class="fname" id="bt_folderName">Chưa chọn</div>
+    <button id="bt_btnFolder">Chọn thư mục…</button>
+    <button id="bt_btnReconnect" style="display:none">Kết nối lại</button>
+    <button id="bt_btnScan">Quét lại</button>
+  </div>
+  <div class="row">
+    <label>File mẫu FORMULAR</label>
+    <div class="fname" id="bt_tplName">Chưa có</div>
+  </div>
+  <div class="info" id="bt_cnt">—</div>
+  <input type="file" id="bt_fileDir" webkitdirectory multiple>
+  <div class="hint">Khi chọn thư mục ở Phần 1, app tự quét luôn thư mục công thức (nơi có file <b>FORMULAR.xlsx</b> và các file Word công thức, ví dụ <b>abc 1121201-3229.docx</b>) rồi ghi nhớ cho các lần sau. Nếu không thấy, bấm “Chọn thư mục…” một lần. Mã SP / Batch lấy từ Phần 2. File Excel lưu vào thư mục con <b>Excel_output</b>.</div>
+  <div class="row" id="bt_pickRow" style="display:none"><label>Nhiều file khớp</label><select id="bt_pick"></select></div>
+  <div class="row"><label>Start Date</label><input type="text" id="bt_date" autocomplete="off" placeholder="dd/mm/yyyy"></div>
+  <div class="row"><button id="bt_btnX" class="primary">XUẤT EXCEL</button></div>
+  <div class="msg" id="bt_msg"></div>
+  <div class="info" id="bt_pvInfo" style="margin-top:12px">Nhập mã SP ở Phần 2 để xem trước…</div>
+  <div id="bt_pv" class="scroll"></div>
+</section>
+<section class="card" id="p7">
+  <h2>Phần 7: Tính % công thức</h2>
+  <div class="info" id="bt_pctInfo">Nhập mã SP ở Phần 2 để tính %…</div>
+  <div id="bt_pct" class="scroll"></div>
+  <div class="hint">% = khối lượng từng nguyên liệu ÷ tổng khối lượng công thức × 100 (đơn vị g được quy đổi sang kg).</div>
+</section>
+</div>
+</main>
+</section>
+<script>
+/* ===== BATCH_TICKET_APP ===== */
+
+/* ===== BATCH_TICKET_APP ===== */
+(function(){
+
+// ===================== ZIP (không cần thư viện) =====================
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC_T[(c^u8[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+async function inflateRaw(u8){const s=new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return new Uint8Array(await new Response(s).arrayBuffer())}
+function readZip(buf){
+  const u8=new Uint8Array(buf),dv=new DataView(buf);let e=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-70000);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}
+  if(e<0)throw new Error("File không phải định dạng Word (.docx) hợp lệ.");
+  const count=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const td=new TextDecoder(),en=new Map();
+  for(let i=0;i<count;i++){
+    const nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true);
+    const x={crc:dv.getUint32(p+16,true),usize:dv.getUint32(p+24,true),time:dv.getUint16(p+12,true),date:dv.getUint16(p+14,true),method:dv.getUint16(p+10,true),csize:dv.getUint32(p+20,true),off:dv.getUint32(p+42,true),name:td.decode(u8.slice(p+46,p+46+nl))};
+    const ds=x.off+30+dv.getUint16(x.off+26,true)+dv.getUint16(x.off+28,true);x.raw=u8.slice(ds,ds+x.csize);
+    en.set(x.name,x);p+=46+nl+el+cl;
+  }
+  return en;
+}
+async function zipText(en,name){const e=en.get(name);if(!e)return null;return new TextDecoder().decode(e.method===0?e.raw:await inflateRaw(e.raw))}
+function mkZip(files){ // files: [[tên, chuỗi | entry zip gốc]]
+  const te=new TextEncoder(),ch=[],cd=[];let off=0;
+  const w=(a,v,n)=>{for(let i=0;i<n;i++)a.push((v>>>(8*i))&255)};
+  for(const [n,s] of files){
+    const nb=te.encode(n),h=[],c=[];let d,crc,cs,us,m=0,t=0,dt=0x21;
+    if(typeof s==="string"){d=te.encode(s);crc=crc32(d);cs=us=d.length}
+    else{d=s.raw;crc=s.crc;cs=s.csize;us=s.usize;m=s.method;t=s.time;dt=s.date}
+    w(h,0x04034b50,4);w(h,20,2);w(h,0x0800,2);w(h,m,2);w(h,t,2);w(h,dt,2);w(h,crc,4);w(h,cs,4);w(h,us,4);w(h,nb.length,2);w(h,0,2);
+    ch.push(new Uint8Array(h),nb,d);
+    w(c,0x02014b50,4);w(c,20,2);w(c,20,2);w(c,0x0800,2);w(c,m,2);w(c,t,2);w(c,dt,2);w(c,crc,4);w(c,cs,4);w(c,us,4);w(c,nb.length,2);w(c,0,2);w(c,0,2);w(c,0,2);w(c,0,2);w(c,0,4);w(c,off,4);
+    cd.push(new Uint8Array(c),nb);off+=h.length+nb.length+d.length;
+  }
+  let cs=0;cd.forEach(a=>cs+=a.length);const e=[];
+  w(e,0x06054b50,4);w(e,0,2);w(e,0,2);w(e,files.length,2);w(e,files.length,2);w(e,cs,4);w(e,off,4);w(e,0,2);
+  return new Blob([...ch,...cd,new Uint8Array(e)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+
+// ===================== ĐỌC WORD =====================
+const W="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+const esc=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const kids=(el,n)=>el?[...el.children].filter(c=>c.localName===n):[];
+const first=(el,n)=>el?el.getElementsByTagNameNS(W,n)[0]:null;
+const attr=(el,n)=>el?el.getAttributeNS(W,n):null;
+function pText(p){let s="";for(const e of p.getElementsByTagNameNS(W,"*")){const n=e.localName;if(n==="t")s+=e.textContent;else if(n==="br"||n==="cr")s+="\n";else if(n==="tab")s+=" "}return s}
+
+function parseTables(xml){
+  const d=new DOMParser().parseFromString(xml,"application/xml"),body=first(d,"body"),out=[];
+  for(const tb of kids(body,"tbl")){
+    const g=kids(first(tb,"tblGrid"),"gridCol").map(c=>+attr(c,"w")||0),tot=g.reduce((a,b)=>a+b,0)||1;
+    const cum=[0];g.forEach(w=>cum.push(cum[cum.length-1]+w*15000/tot));
+    const X=i=>Math.round(cum[Math.min(i,cum.length-1)]/50)*50,rows=[];
+    for(const tr of kids(tb,"tr")){
+      let ci=+attr(first(tr,"gridBefore"),"val")||0;const cells=[];
+      for(const tc of kids(tr,"tc")){
+        const pr=kids(tc,"tcPr")[0],sp=+attr(first(pr,"gridSpan"),"val")||1,vm=first(pr,"vMerge"),shd=first(pr,"shd"),fill=attr(shd,"fill");
+        const t=kids(tc,"p").map(pText).join("\n").replace(/\u00a0/g," ").trim();
+        cells.push({t,ci,sp,x0:X(ci),x1:X(ci+sp),vm:vm?(attr(vm,"val")==="restart"?"r":"c"):"",head:!!fill&&!/^(auto|FFFFFF)$/i.test(fill)});
+        ci+=sp;
+      }
+      rows.push(cells);
+    }
+    out.push({rows});
+  }
+  return out;
+}
+function parseHeader(xml){
+  const d=new DOMParser().parseFromString(xml,"application/xml"),l=[...d.getElementsByTagNameNS(W,"t")].map(t=>t.textContent);
+  const i=l.findIndex(s=>s.startsWith("Sakata"));if(i<0)return null;
+  const af=k=>{const j=l.indexOf(k);return j<0||l[j+1]===undefined?"":l[j+1].trim()};
+  const q=af("Planned Quantity");
+  return {title:l.slice(0,i).join("").replace(/\s+/g," ").trim(),sub:l[i].trim()+" — "+(l[i+1]||"").trim(),item:af("Item Code"),qty:q?q+" KG":"",desc:af("Material Description"),po:af("Process Order"),batch:af("Batch")};
+}
+async function loadDocx(file){
+  const en=readZip(await file.arrayBuffer()),xml=await zipText(en,"word/document.xml");
+  if(!xml)throw new Error("Không đọc được nội dung Word.");
+  const tables=parseTables(xml),hs=[];
+  for(const n of [...en.keys()].filter(n=>/^word\/header\d+\.xml$/.test(n)).sort()){const h=parseHeader(await zipText(en,n));if(h)hs.push(h)}
+  return {tables,hs};
+}
+const isBom=t=>t.rows.slice(0,4).some(r=>r.some(c=>/Material Description/i.test(c.t)));
+
+// ===================== XUẤT EXCEL (theo mẫu sheet "Batch ticket" trong FORMULAR.xlsx) =====================
+const xmlDoc=t=>new DOMParser().parseFromString(t,"application/xml");
+const relsOf=t=>[...xmlDoc(t).getElementsByTagName("Relationship")].map(r=>({id:r.getAttribute("Id"),type:r.getAttribute("Type"),target:r.getAttribute("Target")}));
+const resolve=(dir,t)=>{const o=[];for(const s of (t.startsWith("/")?t.slice(1):dir+"/"+t).split("/")){if(s==="..")o.pop();else if(s&&s!==".")o.push(s)}return o.join("/")};
+const RNS="http://schemas.openxmlformats.org/officeDocument/2006/relationships",XH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+function bomRows(bom){ // các dòng công thức: STT, mã VL, mô tả, số lô, khối lượng, đơn vị
+  const out=[];
+  for(const r of bom.rows){
+    const g=ci=>{const c=r.find(c=>c.ci===ci);return c?c.t:""},row=[g(0),g(1),g(2),g(3),g(4),g(5)];
+    if(/^\d+$/.test(row[0])&&row.slice(1).some(Boolean))out.push(row);
+  }
+  return out;
+}
+async function setTpl(f){
+  S.tpl=null;$("tplName").textContent=f?f.name:"Chưa có";$("tplName").classList.toggle("ok",!!f);
+  if(!f)return;
+  try{
+    const en=readZip(await f.arrayBuffer()),wb=xmlDoc(await zipText(en,"xl/workbook.xml")),rl=relsOf(await zipText(en,"xl/_rels/workbook.xml.rels"));
+    const sh=[...wb.getElementsByTagName("sheet")].find(x=>/^batch ticket$/i.test(x.getAttribute("name")));
+    if(!sh)throw new Error("Không thấy sheet 'Batch ticket' trong "+f.name);
+    S.tpl={en,path:resolve("xl",rl.find(r=>r.id===sh.getAttributeNS(RNS,"id")).target)};
+  }catch(e){$("tplName").classList.remove("ok");msg(e.message,"err")}
+}
+async function readTpl(){
+  let best=null;
+  for await(const h of S.dir.values())if(h.kind==="file"&&/FORMULAR.*\.xlsx$/i.test(h.name)&&!h.name.startsWith("~$")){
+    const f=await h.getFile();if(!best||f.lastModified>best.lastModified)best=f;
+  }
+  await setTpl(best);
+}
+async function buildXlsx(p,inf){
+  const T=S.tpl,en=T.en,bom=p.tables.find(isBom);
+  if(!bom)throw new Error("Không thấy bảng công thức (BOM) ở trang đầu file Word.");
+  const data=bomRows(bom),h=p.hs[0]||{},k=Math.max(0,data.length-9),all=await zipText(en,T.path);
+  const rows=[...all.matchAll(/<row r="(\d+)"[^>]*>.*?<\/row>/gs)].map(m=>({n:+m[1],x:m[0]})).filter(r=>r.n<=22);
+  const shift=(x,a,b)=>x.replace(`<row r="${a}"`,`<row r="${b}"`).replace(new RegExp(`(<c r="[A-Z]+)${a}"`,"g"),`$1${b}"`);
+  const r17=rows.find(r=>r.n===17).x;let sd="";
+  for(const r of rows){
+    if(r.n<18)sd+=r.x;
+    else{if(r.n===18)for(let i=1;i<=k;i++)sd+=shift(r17,17,17+i);sd+=k?shift(r.x,r.n,r.n+k):r.x}
+  }
+  const ed=new Map(),put=(ref,v,num)=>ed.set(ref,[v,num]);let sum=0;
+  if(h.item)put("B4",h.item);if(h.desc)put("B5",h.desc);if(inf.date)put("E4",inf.date);if(inf.batch)put("H4",inf.batch);
+  data.forEach((r,i)=>{
+    const rn=9+i;["A","B","C","D"].forEach((c,j)=>{if(r[j])put(c+rn,r[j])});
+    if(r[4]!==""){const q=parseFloat(String(r[4]).replace(/,/g,""));if(isNaN(q))put("E"+rn,r[4]);else{put("E"+rn,q,true);sum+=q}}
+    if(r[5])put("F"+rn,r[5]);
+  });
+  for(const [ref,[v,num]] of ed)
+    sd=sd.replace(new RegExp(`<c r="${ref}"( s="\\d+")?( t="\\w+")?(?:/>|>.*?</c>)`,"s"),(m,s)=>`<c r="${ref}"${s||""}`+(num?`><v>${v}</v></c>`:` t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`));
+  const tr=18+k;
+  sd=sd.replace("<f>SUM(E9:E17)</f><v>0</v>",`<f>SUM(E9:E${17+k})</f><v>${+sum.toFixed(4)}</v>`);
+  const head=all.slice(0,all.indexOf("<sheetData>")+11).replace(/<dimension[^>]*\/>/,`<dimension ref="A1:Y${22+k}"/>`);
+  let tail=all.slice(all.indexOf("</sheetData>")).replace("A18:C18",`A${tr}:C${tr}`).replace(/(<pageSetup[^>]*?)\s+r:id="[^"]*"/,"$1");
+  // logo (drawing) của sheet mẫu
+  const files=[];let dp="",srels="";
+  const rt=await zipText(en,T.path.replace("worksheets/","worksheets/_rels/")+".rels"),dr=rt?relsOf(rt).find(r=>/\/drawing$/.test(r.type)):null;
+  if(dr&&en.get(resolve("xl/worksheets",dr.target))){
+    dp=resolve("xl/worksheets",dr.target);const dn=dp.split("/").pop(),drp="xl/drawings/_rels/"+dn+".rels",drt=await zipText(en,drp);
+    files.push([dp,en.get(dp)]);
+    if(drt){files.push([drp,en.get(drp)]);for(const r of relsOf(drt)){const ip=resolve("xl/drawings",r.target);if(en.get(ip))files.push([ip,en.get(ip)])}}
+    srels=XH+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="${dr.id}" Type="${dr.type}" Target="../drawings/${dn}"/></Relationships>`;
+  }else tail=tail.replace(/<drawing [^>]*\/>/,"");
+  const CT="application/vnd.openxmlformats-officedocument.";
+  const out=[
+    ["[Content_Types].xml",XH+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="png" ContentType="image/png"/>'+
+      `<Override PartName="/xl/workbook.xml" ContentType="${CT}spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${CT}spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}spreadsheetml.styles+xml"/><Override PartName="/xl/theme/theme1.xml" ContentType="${CT}theme+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="${CT}spreadsheetml.sharedStrings+xml"/>`+
+      (dp?`<Override PartName="/${dp}" ContentType="${CT}drawing+xml"/>`:"")+'</Types>'],
+    ["_rels/.rels",XH+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RNS}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml",XH+`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${RNS}"><bookViews><workbookView activeTab="0"/></bookViews><sheets><sheet name="Batch ticket" sheetId="1" r:id="rId1"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+    ["xl/_rels/workbook.xml.rels",XH+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RNS}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${RNS}/styles" Target="styles.xml"/><Relationship Id="rId3" Type="${RNS}/theme" Target="theme/theme1.xml"/><Relationship Id="rId4" Type="${RNS}/sharedStrings" Target="sharedStrings.xml"/></Relationships>`],
+    ...["xl/styles.xml","xl/theme/theme1.xml","xl/sharedStrings.xml"].filter(n=>en.get(n)).map(n=>[n,en.get(n)]),
+    ["xl/worksheets/sheet1.xml",head+sd+tail],
+    ...(srels?[["xl/worksheets/_rels/sheet1.xml.rels",srels]]:[]),
+    ...files
+  ];
+  return mkZip(out);
+}
+
+// ===================== LƯU THƯ MỤC MẶC ĐỊNH (IndexedDB) =====================
+const idb=()=>new Promise((res,rej)=>{const q=indexedDB.open("batch_ticket_app",1);q.onupgradeneeded=()=>q.result.createObjectStore("kv");q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+async function kvGet(k){try{const d=await idb();return await new Promise(r=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}catch(e){return null}}
+async function kvSet(k,v){try{const d=await idb();await new Promise(r=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=r;t.onerror=r})}catch(e){}}
+
+// ===================== GIAO DIỆN =====================
+const $=id=>document.getElementById("bt_"+id);
+const S={dir:null,tpl:null,files:[],cur:null,cache:new Map(),want:""};
+const supportsDir="showDirectoryPicker" in window;
+const qaCode=()=>{const e=document.getElementById("code");return e?e.value.trim():""};
+const qaBatch=()=>window.QA_GET?QA_GET().batch:"";
+function msg(t,c){const m=$("msg");m.textContent=t||"";m.className="msg "+(c||"")}
+
+function setFiles(a){
+  S.files=a.sort((x,y)=>x.name.localeCompare(y.name,"vi",{numeric:true}));S.cache.clear();
+  $("cnt").textContent=a.length+" file công thức (.docx) trong thư mục";find();
+}
+async function scan(){
+  const a=[];
+  for await(const h of S.dir.values())if(h.kind==="file"&&/\.docx$/i.test(h.name)&&!h.name.startsWith("~$"))a.push({name:h.name,get:()=>h.getFile()});
+  setFiles(a);await readTpl();
+}
+async function useDir(h){
+  S.dir=h;$("folderName").textContent=h.name;$("folderName").classList.add("ok");$("btnReconnect").style.display="none";await scan();
+}
+$("btnFolder").onclick=async()=>{
+  if(!supportsDir){$("fileDir").click();return}
+  try{const h=await showDirectoryPicker({mode:"readwrite",id:"batchticket"});await kvSet("dir",h);await useDir(h)}catch(e){}
+};
+$("fileDir").onchange=e=>{
+  const fs=[...e.target.files].filter(f=>/\.docx$/i.test(f.name)&&!f.name.startsWith("~$")&&f.webkitRelativePath.split("/").length===2);
+  const tp=[...e.target.files].find(f=>/FORMULAR.*\.xlsx$/i.test(f.name)&&!f.name.startsWith("~$")&&f.webkitRelativePath.split("/").length===2);setTpl(tp||null);
+  S.dir=null;$("folderName").textContent=fs.length?fs[0].webkitRelativePath.split("/")[0]:"(trống)";$("folderName").classList.add("ok");
+  setFiles(fs.map(f=>({name:f.name,get:async()=>f})));
+};
+$("btnReconnect").onclick=async()=>{
+  const h=await kvGet("dir");if(!h)return;
+  if((await h.requestPermission({mode:"readwrite"}))==="granted")await useDir(h);
+};
+$("btnScan").onclick=async()=>{
+  if(S.dir){try{await scan();msg("Đã quét lại thư mục.","ok")}catch(e){msg(e.message,"err")}}
+  else msg("Chọn thư mục trước.","warn");
+};
+
+function renderT(t,from,maxc){
+  let h="<table><tbody>";
+  for(const r of t.rows.slice(from)){
+    h+="<tr>";
+    for(const c of r){
+      if(c.ci>=maxc||c.vm==="c")continue;const sp=Math.min(c.sp,maxc-c.ci);
+      h+=`<td${sp>1?` colspan="${sp}"`:""}${c.head?' class="h"':""}>${esc(c.t).replace(/\n/g,"<br>")}</td>`;
+    }
+    h+="</tr>";
+  }
+  return h+"</tbody></table>";
+}
+function showPct(bom){
+  const box=$("pct"),info=$("pctInfo");
+  if(!bom){box.innerHTML="";info.textContent="Không có bảng công thức để tính %.";return}
+  const rows=bomRows(bom).map(r=>{
+    const q=parseFloat(String(r[4]).replace(/,/g,"")),u=String(r[5]||"").trim();
+    const kg=isNaN(q)?NaN:(/^(g|gr|gram|gm)$/i.test(u)?q/1000:q);
+    return {stt:r[0],code:r[1],desc:r[2],q:isNaN(q)?r[4]:q,u,kg};
+  });
+  const tot=rows.reduce((a,r)=>a+(isNaN(r.kg)?0:r.kg),0);
+  if(!rows.length||!tot){box.innerHTML="";info.textContent="Không đọc được khối lượng để tính %.";return}
+  const nf=(v,d)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+  let h='<table><thead><tr><th>STT</th><th>Mã VL</th><th>Mô tả</th><th class="r">Khối lượng</th><th>ĐV</th><th class="r">% công thức</th></tr></thead><tbody>',sp=0;
+  for(const r of rows){
+    const pc=isNaN(r.kg)?null:r.kg/tot*100;if(pc!=null)sp+=pc;
+    h+=`<tr><td>${esc(r.stt)}</td><td>${esc(r.code)}</td><td>${esc(r.desc)}</td><td class="r">${typeof r.q==="number"?nf(r.q,r.q%1?3:0):esc(r.q)}</td><td>${esc(r.u)}</td><td class="r">${pc==null?"—":nf(pc,3)+"%"+`<span class="pbar" style="width:${Math.max(1,pc*0.8).toFixed(1)}px"></span>`}</td></tr>`;
+  }
+  h+=`<tr class="tot"><td colspan="3">TỔNG</td><td class="r">${nf(tot,3)}</td><td>KG</td><td class="r">${nf(sp,3)}%</td></tr></tbody></table>`;
+  box.innerHTML=h;info.innerHTML="Tổng khối lượng công thức: <b>"+nf(tot,3)+" kg</b> | "+rows.length+" nguyên liệu";
+}
+function showPv(f,p,err){
+  if(!f){$("pvInfo").textContent=p||"";$("pvInfo").style.color=err?"var(--err)":"";$("pv").innerHTML="";$("pct").innerHTML="";$("pctInfo").textContent=err?"—":"Nhập mã SP để tính %…";return}
+  $("pvInfo").style.color="";const h=p.hs[0]||{},bom=p.tables.find(isBom);
+  $("pvInfo").innerHTML="File: <b>"+esc(f.name)+"</b><br>Mô tả: <b>"+esc(h.desc||"—")+"</b> | Mã VL: "+esc(h.item||"—")+" | Khối lượng dự kiến: <b>"+esc(h.qty||"—")+"</b>";
+  $("pv").innerHTML=(bom?"<h3>Công thức – Định mức nguyên vật liệu (BOM)</h3>"+renderT(bom,1,6):"<div class='hint'>Không tìm thấy bảng BOM trong file Word.</div>");
+  showPct(bom);
+}
+async function load(f){
+  if(S.cache.has(f.name))return S.cache.get(f.name);
+  const p=await loadDocx(await f.get());S.cache.set(f.name,p);return p;
+}
+async function choose(f){
+  S.want=f.name;
+  try{const p=await load(f);if(S.want!==f.name)return;S.cur={f,p};showPv(f,p)}
+  catch(e){S.cur=null;showPv(null,"Lỗi đọc file: "+e.message,true)}
+}
+function find(){
+  const raw=qaCode(),q=raw.toLowerCase(),pick=$("pick");
+  pick.innerHTML="";$("pickRow").style.display="none";
+  if(!q){S.cur=null;S.want="";showPv(null,"Nhập mã SP ở Phần 2 để xem trước…");return}
+  const m=S.files.filter(f=>f.name.toLowerCase().includes(q));
+  if(!m.length){S.cur=null;S.want="";showPv(null,S.files.length?"Không có file Word nào có '"+raw+"' trong tên.":"Chưa nạp thư mục công thức.",true);return}
+  m.forEach(f=>pick.add(new Option(f.name,f.name)));
+  if(m.length>1)$("pickRow").style.display="";
+  choose(m[0]);
+}
+$("pick").onchange=()=>{const f=S.files.find(f=>f.name===$("pick").value);if(f)choose(f)};
+
+$("btnX").onclick=async()=>{
+  try{
+    if(!S.cur)throw new Error("Chưa có file công thức: nhập mã SP khớp tên file Word.");
+    msg("Đang xuất…");
+    if(S.dir)await readTpl();
+    if(!S.tpl)throw new Error("Chưa có file mẫu FORMULAR.xlsx (sheet 'Batch ticket') trong thư mục mặc định.");
+    const f=S.cur.f,p=await loadDocx(await f.get());
+    const blob=await buildXlsx(p,{batch:qaBatch(),date:$("date").value.trim()});
+    const name=f.name.replace(/\.docx$/i,"")+".xlsx";
+    if(S.dir){
+      try{
+        try{await S.dir.requestPermission({mode:"readwrite"})}catch(_){}const out=await S.dir.getDirectoryHandle("Excel_output",{create:true}),fh=await out.getFileHandle(name,{create:true}),w=await fh.createWritable();
+        await w.write(blob);await w.close();msg("Đã lưu: "+S.dir.name+"\\Excel_output\\"+name,"ok");return;
+      }catch(e){}
+    }
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+    msg("Đã xuất và tải về: "+name+" (thư mục Downloads).","ok");
+  }catch(e){msg(e.message,"err")}
+};
+$("date").addEventListener("keydown",e=>{if(e.key==="Enter")$("btnX").click()});
+
+(function init(){
+  const d=new Date(),p=x=>String(x).padStart(2,"0");$("date").value=p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear();
+  if(!supportsDir)$("btnReconnect").remove();
+})();
+
+// ----- tích hợp với QA-QC_MANAGER (Mã SP / Batch lấy từ Phần 2) -----
+const updCtx=()=>{const c=qaCode(),b=qaBatch();$("ctx").innerHTML="Mã SP: <b>"+esc(c||"—")+"</b> | Batch: <b>"+esc(b||"—")+"</b> (từ Phần 2)"};
+let tm;const deb=()=>{clearTimeout(tm);tm=setTimeout(()=>{updCtx();find()},250)};
+{const qc=document.getElementById("code"),qb=document.getElementById("batch");
+ if(qc)qc.addEventListener("input",deb);if(qb)qb.addEventListener("input",updCtx);}
+document.addEventListener("qa-batch-changed",updCtx);
+updCtx();
+
+async function hasTpl(d){for await(const e of d.values())if(e.kind==="file"&&/FORMULAR.*\.xlsx$/i.test(e.name)&&!e.name.startsWith("~$"))return true;return false}
+async function findTplDir(h){ // thư mục công thức = thư mục (hoặc thư mục con) có file FORMULAR.xlsx
+  if(await hasTpl(h))return h;
+  for await(const e of h.values()){
+    if(e.kind!=="directory"||/^(Excel_output|QM_output|output)$/i.test(e.name))continue;
+    try{if(await hasTpl(e))return e}catch(_){}
+  }
+  return null;
+}
+async function restoreSaved(ask){
+  const h=await kvGet("dir");
+  if(!h){$("cnt").textContent="Chưa tìm thấy thư mục công thức (thư mục có file FORMULAR.xlsx). Bấm “Chọn thư mục…” một lần, app sẽ nhớ cho các lần sau.";return}
+  $("folderName").textContent=h.name;
+  let st="prompt";try{st=await h.queryPermission({mode:"readwrite"})}catch(_){}
+  if(st!=="granted"&&ask){try{st=await h.requestPermission({mode:"readwrite"})}catch(_){}}
+  if(st==="granted")await useDir(h);else $("btnReconnect").style.display="";
+}
+window.BT_API={
+  async scanFrom(h,ask){
+    try{const d=h?await findTplDir(h):null;if(d){await kvSet("dir",d);await useDir(d);return}}catch(_){}
+    await restoreSaved(ask);
+  },
+  restoreSaved
+};
+
+})();
+
+</script>
+<script>
+/* ===== QM_APP ===== */
+
+/* ===== QM_APP ===== */
+(function(){
+
+// ===================== CẤU HÌNH =====================
+const OUTPUT_SUBFOLDER = "QM_output";
+const SHEET_SPEC = "DATA"; // sheet DATA của file QC_Data_SIV.xlsm (trước đây: "Code & Description")
+const SHEET_PROD = "PRODUCTION";
+// (cột cận dưới, cột cận trên) trong sheet DATA, A=1
+// Mặc định theo sheet DATA: E:F Tack | G:H Mist | I:J NPIRI Grind | K:L Background | M:N Delta E | O:P Viscosity | Q:R Yield | S:T Spread | U:V Slope (sheet DATA không có TIDAS; dòng tiêu đề = dòng 1, dữ liệu từ dòng 3, mã SP ở cột C)
+// (khi tra cứu, app còn tự dò lại theo tiêu đề dòng 1 của sheet nên chèn/dời cột vẫn đúng)
+const SPEC_COLS = {"Tack":[5,6],"Mist":[7,8],"NPIRI Grind":[9,10],"Background":[11,12],"Delta E":[13,14],"Viscosity":[15,16],"Yield":[17,18],"Spread":[19,20],"Slope":[21,22],"TIDAS":[23,24]};
+const SPEC_HEADERS = {"Tack":["TACK"],"Mist":["MIST","MISTING"],"NPIRI Grind":["NPIRI GRIND","GRIND"],"Background":["BACKGROUND","NPIRI BACKGROUND"],"Delta E":["DELTA E","DELTAE"],"Viscosity":["VISCOSITY"],"Yield":["YIELD"],"Spread":["SPREAD"],"Slope":["SLOPE"],"TIDAS":["TIDAS"]};
+// Thứ tự dòng trong bảng Specification của Word -> chỉ tiêu trong Excel (null = không có dữ liệu -> để trống)
+const WORD_ROWS = [
+  ['Tack 1200 rpm @90"', "Tack"],
+  ["Misting (R&D Scale)", "Mist"],
+  ["Delta E QA Master", "Delta E"],
+  ["NPIRI Grind", "NPIRI Grind"],
+  ["NPIRI Background", "Background"],
+  ["Laray Viscosity Casson", "Viscosity"],
+  ["Laray Yield Casson", "Yield"],
+];
+
+// ===================== ZIP (không cần thư viện) =====================
+const CRC_T = (()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC_T[(c^u8[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+async function streamBytes(u8, stream){
+  const s = new Blob([u8]).stream().pipeThrough(stream);
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+const inflateRaw = u8 => streamBytes(u8, new DecompressionStream("deflate-raw"));
+const deflateRaw = u8 => streamBytes(u8, new CompressionStream("deflate-raw"));
+
+function readZip(buf){
+  const u8=new Uint8Array(buf), dv=new DataView(buf);
+  let e=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-70000);i--){ if(dv.getUint32(i,true)===0x06054b50){e=i;break} }
+  if(e<0) throw new Error("File không phải định dạng zip/Office hợp lệ.");
+  const count=dv.getUint16(e+10,true); let p=dv.getUint32(e+16,true);
+  const td=new TextDecoder(); const entries=new Map();
+  for(let i=0;i<count;i++){
+    if(dv.getUint32(p,true)!==0x02014b50) throw new Error("Zip bị lỗi.");
+    const nl=dv.getUint16(p+28,true), el=dv.getUint16(p+30,true), cl=dv.getUint16(p+32,true);
+    const ent={
+      flags:dv.getUint16(p+8,true), method:dv.getUint16(p+10,true), time:dv.getUint16(p+12,true), date:dv.getUint16(p+14,true),
+      crc:dv.getUint32(p+16,true), csize:dv.getUint32(p+20,true), usize:dv.getUint32(p+24,true), off:dv.getUint32(p+42,true),
+      nameBytes:u8.slice(p+46,p+46+nl), name:td.decode(u8.slice(p+46,p+46+nl))
+    };
+    const lnl=dv.getUint16(ent.off+26,true), lel=dv.getUint16(ent.off+28,true);
+    const ds=ent.off+30+lnl+lel; ent.raw=u8.slice(ds,ds+ent.csize);
+    entries.set(ent.name,ent); p+=46+nl+el+cl;
+  }
+  return entries;
+}
+async function zipGet(entries,name){
+  const e=entries.get(name); if(!e) return null;
+  return e.method===0?e.raw:await inflateRaw(e.raw);
+}
+async function zipGetText(entries,name){const b=await zipGet(entries,name);return b?new TextDecoder().decode(b):null}
+
+async function writeZip(entries, replace){ // replace: {name: Uint8Array (nội dung gốc chưa nén)}
+  const chunks=[], central=[]; let offset=0;
+  const w16=(a,v)=>a.push(v&255,(v>>8)&255), w32=(a,v)=>a.push(v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255);
+  for(const e of entries.values()){
+    let method=e.method, crc=e.crc, csize=e.csize, usize=e.usize, data=e.raw;
+    if(replace[e.name]){
+      const un=replace[e.name]; crc=crc32(un); usize=un.length; data=await deflateRaw(un); csize=data.length; method=8;
+    }
+    const flags=e.flags&0x0800;
+    const h=[]; w32(h,0x04034b50); w16(h,20); w16(h,flags); w16(h,method); w16(h,e.time); w16(h,e.date);
+    w32(h,crc); w32(h,csize); w32(h,usize); w16(h,e.nameBytes.length); w16(h,0);
+    const hb=new Uint8Array(h);
+    chunks.push(hb,e.nameBytes,data);
+    const c=[]; w32(c,0x02014b50); w16(c,20); w16(c,20); w16(c,flags); w16(c,method); w16(c,e.time); w16(c,e.date);
+    w32(c,crc); w32(c,csize); w32(c,usize); w16(c,e.nameBytes.length); w16(c,0); w16(c,0); w16(c,0); w16(c,0); w32(c,0); w32(c,offset);
+    central.push(new Uint8Array(c),e.nameBytes);
+    offset+=hb.length+e.nameBytes.length+data.length;
+  }
+  let csz=0; for(const c of central) csz+=c.length;
+  const end=[]; w32(end,0x06054b50); w16(end,0); w16(end,0); w16(end,entries.size); w16(end,entries.size); w32(end,csz); w32(end,offset); w16(end,0);
+  return new Blob([...chunks,...central,new Uint8Array(end)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+
+// ===================== ĐỌC EXCEL =====================
+function colToNum(s){let n=0;for(const ch of s)n=n*26+(ch.charCodeAt(0)-64);return n}
+async function loadWorkbook(file){
+  const entries=readZip(await file.arrayBuffer());
+  const parse=t=>new DOMParser().parseFromString(t,"application/xml");
+  const ss=[]; const sst=await zipGetText(entries,"xl/sharedStrings.xml");
+  if(sst){ for(const si of parse(sst).getElementsByTagName("si")){ ss.push([...si.getElementsByTagName("t")].map(t=>t.textContent).join("")) } }
+  const wb=parse(await zipGetText(entries,"xl/workbook.xml"));
+  const rels=parse(await zipGetText(entries,"xl/_rels/workbook.xml.rels"));
+  const rid={}; for(const r of rels.getElementsByTagName("Relationship")) rid[r.getAttribute("Id")]=r.getAttribute("Target");
+  const paths={};
+  for(const s of wb.getElementsByTagName("sheet")){
+    let t=rid[s.getAttribute("r:id")].replace(/^\//,""); paths[s.getAttribute("name")]=t.startsWith("xl/")?t:"xl/"+t;
+  }
+  const cache={};
+  return {
+    async sheet(name){
+      if(cache[name]) return cache[name];
+      if(!paths[name]) throw new Error("Không tìm thấy sheet '"+name+"' trong file DATA.");
+      const doc=parse(await zipGetText(entries,paths[name])); const cells=new Map();
+      for(const c of doc.getElementsByTagName("c")){
+        const m=/^([A-Z]+)(\d+)$/.exec(c.getAttribute("r")); const key=(+m[2])+","+colToNum(m[1]);
+        const t=c.getAttribute("t"); const v=c.getElementsByTagName("v")[0]; let val;
+        if(t==="inlineStr") val=[...c.getElementsByTagName("t")].map(x=>x.textContent).join("");
+        else if(!v||v.textContent==="") continue;
+        else if(t==="s") val=ss[+v.textContent];
+        else if(t==="str") val=v.textContent;
+        else if(t==="e") val=null;
+        else if(t==="b") val=v.textContent==="1";
+        else { const f=parseFloat(v.textContent); val=isNaN(f)?v.textContent:f; }
+        cells.set(key,val);
+      }
+      return cache[name]=cells;
+    }
+  };
+}
+const get=(s,r,c)=>s.get(r+","+c);
+function normCode(v){ if(v===null||v===undefined) return ""; if(typeof v==="number"&&Number.isInteger(v)) v=String(v); return String(v).trim().toUpperCase().replace(/\.0$/,"") }
+function fmtNum(v){ if(v===null||v===undefined||v==="") return ""; if(typeof v==="number") return Number.isInteger(v)?String(v):String(+v.toFixed(4)); return String(v) }
+function serialToDate(n){ const d=new Date(Date.UTC(1899,11,30)+Math.floor(n)*86400000); const p=x=>String(x).padStart(2,"0"); return p(d.getUTCDate())+"/"+p(d.getUTCMonth()+1)+"/"+d.getUTCFullYear() }
+
+async function lookup(wb, code){
+  const s=await wb.sheet(SHEET_SPEC); let max=0; for(const k of s.keys()) max=Math.max(max,+k.split(",")[0]);
+  const target=normCode(code); const matches=[];
+  for(let r=3;r<=max;r++) if(normCode(get(s,r,3))===target && target) matches.push(r);
+  if(!matches.length) throw new Error("Không tìm thấy mã SP '"+code+"' trong sheet '"+SHEET_SPEC+"'.");
+  const r=matches[0]; const specs={};
+  // dò cột theo tiêu đề dòng 1 (ô gộp: tiêu đề nằm ở cột "Cận dưới", cột kế bên là "Cận trên")
+  const cols={}; for(const [n,d] of Object.entries(SPEC_COLS)) cols[n]=d;
+  for(let c=1;c<=60;c++){
+    const h=get(s,1,c); if(typeof h!=="string") continue;
+    const H=h.trim().toUpperCase().replace(/\s+/g," ");
+    for(const [n,al] of Object.entries(SPEC_HEADERS)) if(al.includes(H)) cols[n]=[c,c+1];
+  }
+  for(const [n,[lo,hi]] of Object.entries(cols)) specs[n]=[get(s,r,lo),get(s,r,hi)];
+  return {code:normCode(get(s,r,3)),sap:get(s,r,2)||"",description:get(s,r,4)||"",specs,dups:matches.length-1};
+}
+function specTexts(specs){
+  return WORD_ROWS.map(([label,key])=>{
+    let lo="",hi="";
+    if(key){
+      let [a,b]=specs[key]||[]; a=typeof a==="number"?a:null; b=typeof b==="number"?b:null;
+      if(!((a===null||a===0)&&(b===null||b===0))){ lo=fmtNum(a??0); hi=fmtNum(b??0); }
+    }
+    return [label,lo,hi];
+  });
+}
+
+// ===================== ĐIỀN WORD =====================
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const RPR='<w:rPr><w:rFonts w:asciiTheme="majorHAnsi" w:hAnsiTheme="majorHAnsi"/></w:rPr>';
+function spans(xml,re,start=0,end=xml.length){
+  const out=[]; const sub=xml.slice(start,end); const rg=new RegExp(re,"gs"); let m;
+  while((m=rg.exec(sub))) out.push([start+m.index,start+m.index+m[0].length]);
+  return out;
+}
+function cellSpan(xml,t,r,c){
+  const T=spans(xml,"<w:tbl>.*?</w:tbl>")[t]; const R=spans(xml,"<w:tr[ >].*?</w:tr>",T[0],T[1])[r];
+  return spans(xml,"<w:tc>.*?</w:tc>",R[0],R[1])[c];
+}
+function setCell(xml,t,r,c,text){
+  if(text==="") return xml;
+  const [a,b]=cellSpan(xml,t,r,c); let cell=xml.slice(a,b);
+  const ps=cell.indexOf("<w:p "), pe=cell.indexOf("</w:p>"); if(ps<0||pe<0) return xml;
+  let p=cell.slice(ps,pe+6);
+  if(!p.includes("<w:jc ")){
+    if(p.includes("<w:pPr>")){
+      if(p.split("</w:pPr>")[0].includes("<w:rPr>")) p=p.replace("<w:rPr>",'<w:jc w:val="center"/><w:rPr>');
+      else p=p.replace("</w:pPr>",'<w:jc w:val="center"/></w:pPr>');
+    } else p=p.replace(/(<w:p [^>]*>)/,'$1<w:pPr><w:jc w:val="center"/></w:pPr>');
+  }
+  p=p.slice(0,-6)+'<w:r>'+RPR+'<w:t xml:space="preserve">'+esc(text)+'</w:t></w:r></w:p>';
+  cell=cell.slice(0,ps)+p+cell.slice(pe+6);
+  return xml.slice(0,a)+cell+xml.slice(b);
+}
+async function buildDocx(qmFile,info){
+  const entries=readZip(await qmFile.arrayBuffer());
+  let xml=await zipGetText(entries,"word/document.xml");
+  for(const [ph,val] of [["[Batch]",info.batch],["[Description]",info.description],["[Start Date]",info.date]])
+    xml=xml.split(">"+ph+"<").join(">"+esc(val)+"<");
+  xml=setCell(xml,0,2,1,info.code);
+  info.specs.forEach(([l,lo,hi],i)=>{ xml=setCell(xml,1,2+i,2,lo); xml=setCell(xml,1,2+i,3,hi); });
+  return writeZip(entries,{"word/document.xml":new TextEncoder().encode(xml)});
+}
+
+// ===================== LƯU THƯ MỤC MẶC ĐỊNH (IndexedDB) =====================
+const idb=()=>new Promise((res,rej)=>{const q=indexedDB.open("qm_app",1);q.onupgradeneeded=()=>q.result.createObjectStore("kv");q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+async function kvGet(k){try{const d=await idb();return await new Promise(r=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}catch(e){return null}}
+async function kvSet(k,v){try{const d=await idb();await new Promise(r=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=r;t.onerror=r})}catch(e){}}
+
+// ===================== GIAO DIỆN =====================
+const $=id=>document.getElementById("qm_"+id);
+const state={dir:null,dataFile:null,qmFile:null,wb:null};
+const supportsDir="showDirectoryPicker" in window;
+
+function msg(text,cls){const m=$("msg");m.textContent=text||"";m.className="msg "+(cls||"")}
+function setName(id,file){const el=$(id);el.textContent=file?file.name:(id==="dataName"?"Chưa có":"Chưa có");el.classList.toggle("ok",!!file)}
+
+async function scanDir(){
+  let best={data:null,qm:null};
+  for await(const h of state.dir.values()){
+    if(h.kind!=="file"||h.name.startsWith("~$")) continue;
+    const f=await h.getFile();
+    if(/DATA.*\.xls[mx]$/i.test(h.name)){ if(!best.data||f.lastModified>best.data.lastModified) best.data=f }
+    if(/QM.*\.docx$/i.test(h.name)){ if(!best.qm||f.lastModified>best.qm.lastModified) best.qm=f }
+  }
+  state.dataFile=best.data; state.qmFile=best.qm; state.wb=null;
+  setName("dataName",best.data); setName("qmName",best.qm);
+  if(!best.data||!best.qm) msg("Chưa thấy đủ file trong thư mục (cần tên có chữ DATA .xlsm và QM .docx). Bạn có thể chọn file thủ công.","warn");
+  else msg("Đã nạp file từ thư mục mặc định.","ok");
+}
+async function useDir(h){
+  state.dir=h; $("folderName").textContent=h.name; $("folderName").classList.add("ok");
+  $("btnReconnect").style.display="none"; await scanDir();
+}
+$("btnFolder").onclick=async()=>{
+  if(!supportsDir){msg("Trình duyệt này không hỗ trợ chọn thư mục. Dùng Chrome hoặc Edge, hoặc chọn từng file bên dưới.","warn");return}
+  try{const h=await showDirectoryPicker({mode:"readwrite",id:"qmapp"});await kvSet("dir",h);await useDir(h)}catch(e){}
+};
+$("btnReconnect").onclick=async()=>{
+  const h=await kvGet("dir"); if(!h) return;
+  if((await h.requestPermission({mode:"readwrite"}))==="granted") await useDir(h);
+};
+$("btnData").onclick=()=>$("fileData").click();
+$("btnQM").onclick=()=>$("fileQM").click();
+$("fileData").onchange=e=>{state.dataFile=e.target.files[0]||null;state.wb=null;setName("dataName",state.dataFile)};
+$("fileQM").onchange=e=>{state.qmFile=e.target.files[0]||null;setName("qmName",state.qmFile)};
+
+async function freshFiles(){ // đọc lại file từ thư mục (nếu có) để lấy bản mới nhất
+  if(state.dir){ try{ await scanDir() }catch(e){} }
+  if(!state.dataFile) throw new Error("Chưa có file DATA (.xlsm).");
+  if(!state.qmFile) throw new Error("Chưa có file QM (.docx).");
+}
+async function getWb(){ if(!state.wb) state.wb=await loadWorkbook(state.dataFile); return state.wb }
+
+async function preview(){
+  const tb=$("pvTable").querySelector("tbody"); tb.innerHTML="";
+  try{
+    if(!state.dataFile) throw new Error("Chưa có file DATA (.xlsm).");
+    const code=$("code").value.trim(); if(!code){ $("pvInfo").textContent="—"; $("pvTable").style.display="none"; return null }
+    const res=await lookup(await getWb(),code);
+    $("pvInfo").innerHTML="Mã: <b>"+esc(res.code)+"</b> | SAP: "+esc(res.sap)+"<br>Description: <b>"+esc(res.description)+"</b>"+
+      (res.dups?'<br><span style="color:#8a5a00">Lưu ý: mã này xuất hiện '+(res.dups+1)+' lần trong sheet, đang dùng dòng đầu tiên.</span>':"");
+    for(const [l,lo,hi] of specTexts(res.specs)){
+      const tr=document.createElement("tr");
+      for(const [v,c] of [[l,""],[lo||"—","n"],[hi||"—","n"]]){const td=document.createElement("td");td.textContent=v;if(c)td.className=c;tr.appendChild(td)}
+      tb.appendChild(tr);
+    }
+    $("pvTable").style.display=""; return res;
+  }catch(e){ $("pvInfo").textContent=e.message; $("pvTable").style.display="none"; return null }
+}
+
+$("btnProd").onclick=async()=>{
+  try{
+    if(!state.dataFile) throw new Error("Chưa có file DATA (.xlsm).");
+    const s=await(await getWb()).sheet(SHEET_PROD);
+    $("batch").value=get(s,2,1)||""; $("code").value=normCode(get(s,2,3));
+    const d=get(s,2,4); if(typeof d==="number") $("date").value=serialToDate(d);
+    await preview(); msg("Đã lấy Batch/Code/Start Date từ sheet PRODUCTION.","ok");
+  }catch(e){msg(e.message,"err")}
+};
+$("btnPreview").onclick=async()=>{state.wb=null;await preview();msg("")};
+$("code").addEventListener("change",preview);
+
+function safe(s){return String(s).replace(/[\\/:*?"<>|\s]+/g,"_").replace(/^_+|_+$/g,"")}
+$("btnGen").onclick=async()=>{
+  try{
+    msg("Đang tạo…");
+    await freshFiles(); state.wb=null;
+    const code=$("code").value.trim(), batch=$("batch").value.trim(), date=$("date").value.trim();
+    if(!code||!batch) throw new Error("Cần nhập Mã SP và Batch.");
+    const res=await preview(); if(!res) throw new Error($("pvInfo").textContent);
+    const info={batch,code:res.code,description:res.description,date,specs:specTexts(res.specs)};
+    const blob=await buildDocx(state.qmFile,info);
+    const name="QM_"+safe(batch)+"_"+safe(res.code)+".docx";
+    if(state.dir){
+      try{
+        const out=await state.dir.getDirectoryHandle(OUTPUT_SUBFOLDER,{create:true});
+        const fh=await out.getFileHandle(name,{create:true}); const w=await fh.createWritable(); await w.write(blob); await w.close();
+        msg("Đã lưu: "+state.dir.name+"\\"+OUTPUT_SUBFOLDER+"\\"+name,"ok"); return;
+      }catch(e){ /* nếu không ghi được thì tải về */ }
+    }
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+    msg("Đã tạo file và tải về: "+name+" (thư mục Downloads).","ok");
+  }catch(e){msg(e.message,"err")}
+};
+for(const id of ["code","batch","date"]) $(id).addEventListener("keydown",e=>{if(e.key==="Enter")$("btnGen").click()});
+
+(function init(){
+  const d=new Date(),p=x=>String(x).padStart(2,"0"); $("date").value=p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear();
+  if(!supportsDir){ $("btnFolder").disabled=true; $("folderName").textContent="Trình duyệt không hỗ trợ – dùng Chrome/Edge hoặc chọn file thủ công" }
+  (async()=>{
+    const h=await kvGet("dir"); if(!h) return;
+    $("folderName").textContent=h.name;
+    if((await h.queryPermission({mode:"readwrite"}))==="granted") await useDir(h);
+    else $("btnReconnect").style.display="";
+  })();
+  $("code").focus();
+})();
+
+})();
+
+
+</script>
+<script>
+/* ===== QA-QC_MANAGER ===== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const METRICS=[ // name, offset in group, spec lower idx in DATA
+ ['Tack (g/m)',0,4],['Mist',1,6],['NPIRI Grind',2,8],['NPIRI Backgr.',3,10],['Viscosity',4,14],['Yield',5,16],['Delta E',6,12]];
+const SPEC_ALL=[['Tack',4],['Mist',6],['NPIRI Grind',8],['Background',10],['Delta E',12],['Viscosity',14],['Yield',16],['Spread',18],['Slope',20]];
+const G3=6,GP=13;
+let QC=[],SPEC=new Map(),dirH=null,dirFiles=[],selRow=null,curList=[];
+
+/* ---------- storage helpers (IndexedDB for folder handle) ---------- */
+const idb=()=>new Promise((res,rej)=>{const q=indexedDB.open('qcviewer',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+async function idbGet(k){try{const d=await idb();return await new Promise(r=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}catch(e){return null}}
+async function idbSet(k,v){try{const d=await idb();d.transaction('k','readwrite').objectStore('k').put(v,k)}catch(e){}}
+
+/* ---------- value helpers ---------- */
+function fmt(v){
+  if(v==null||v==='')return '—';
+  if(v instanceof Date){const d=new Date(v.getTime()+12*3600e3);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
+  if(typeof v==='number')return String(Number.isInteger(v)?v:Number(v.toFixed(2)));
+  return String(v);
+}
+function num(v,isDeltaE){
+  if(typeof v==='number')return v;
+  if(v==null)return NaN;
+  const s=String(v).trim().replace(',','.');
+  if(/^-?\d+(\.\d+)?$/.test(s))return parseFloat(s);
+  if(isDeltaE){const m=String(v).match(/:\s*(\d+(?:[.,]\d+)?)/);if(m)return parseFloat(m[1].replace(',','.'))}
+  return NaN;
+}
+const key=v=>String(v==null?'':v).trim();
+function bound(v){const n=num(v);return isNaN(n)?null:n}
+function specOf(code,lowIdx){
+  const r=SPEC.get(code);if(!r)return null;
+  const lo=bound(r[lowIdx]),hi=bound(r[lowIdx+1]);
+  if((lo==null&&hi==null)||(lo===0&&hi===0))return null;
+  return {lo,hi};
+}
+function judge(v,sp,isDeltaE){
+  if(!sp)return 'nospec';
+  const n=num(v,isDeltaE);
+  if(isNaN(n))return v==null||v===''?'empty':'text';
+  if(sp.lo!=null&&n<sp.lo)return 'low';
+  if(sp.hi!=null&&n>sp.hi)return 'high';
+  return 'ok';
+}
+const specTxt=sp=>!sp?'—':(sp.lo!=null?sp.lo:'')+' – '+(sp.hi!=null?sp.hi:'');
+
+/* ---------- loading ---------- */
+function setMsg(t,c){const m=$('#loadMsg');m.textContent=t;m.className='msg '+(c||'')}
+async function loadBuffer(buf,name){
+  try{
+    setMsg('Đang đọc '+name+' ...');
+    await new Promise(r=>setTimeout(r,30));
+    const wb=XLSX.read(buf,{type:'array',cellDates:true,sheets:['QC Check','DATA']});
+    const wq=wb.Sheets['QC Check'],wd=wb.Sheets['DATA'];
+    if(!wq||!wd){setMsg('File thiếu sheet "QC Check" hoặc "DATA".','err');return}
+    const cut=ws=>{const r=XLSX.utils.decode_range(ws['!ref']);ws['!ref']=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:r.e.r,c:Math.min(r.e.c,59)}})};
+    cut(wq);cut(wd);
+    const aq=XLSX.utils.sheet_to_json(wq,{header:1,raw:true,defval:null});
+    QC=[];aq.forEach((r,i)=>{if(i>0&&key(r[2])&&key(r[1]))QC.push({row:i+1,r})});
+    const ad=XLSX.utils.sheet_to_json(wd,{header:1,raw:true,defval:null});
+    SPEC=new Map();ad.forEach((r,i)=>{if(i>=2){const k=key(r[2]);if(k&&!SPEC.has(k))SPEC.set(k,r)}});
+    setMsg('Đã nạp "'+name+'": '+QC.length+' dòng batch, '+SPEC.size+' mã có spec.','ok');
+    try{localStorage.setItem('qcviewer_last',name)}catch(e){}
+    window.QA_SHARED={buf,name,size:buf.byteLength,ver:Date.now()};
+    document.dispatchEvent(new CustomEvent('qa-file-loaded'));
+    refreshList();
+  }catch(e){setMsg('Lỗi đọc file: '+e.message,'err')}
+}
+async function listDir(h,ask){
+  dirFiles=[];
+  for await(const [n,e] of h.entries()){if(e.kind==='file'&&/\.(xlsm|xlsx|xls)$/i.test(n)&&!n.startsWith('~$'))dirFiles.push(e)}
+  dirFiles.sort((a,b)=>a.name.localeCompare(b.name));
+  const s=$('#fileSel');
+  s.innerHTML='<option value="">— chọn file —</option>'+dirFiles.map((f,i)=>'<option value="'+i+'">'+esc(f.name)+'</option>').join('');
+  $('#fileSel').classList.remove('hide');$('#fileSelLbl').classList.remove('hide');
+  try{if(window.BT_API)await BT_API.scanFrom(h,ask)}catch(e){}
+  let last='';try{last=localStorage.getItem('qcviewer_last')||''}catch(e){}
+  const li=dirFiles.findIndex(f=>f.name===last);
+  if(li>=0){s.value=String(li)}
+  setMsg('Thư mục "'+h.name+'": '+dirFiles.length+' file Excel. Đang tìm QC Data SIV.xlsm ...');
+  if(!(await autoScanSIV()))setMsg('Thư mục "'+h.name+'": '+dirFiles.length+' file Excel. Không thấy file "QC Data SIV.xlsm" — hãy chọn file thủ công.','err');
+}
+const SIV_RE=/qc[\s_\-]*data[\s_\-]*siv/i;
+async function autoScanSIV(){
+  let c=dirFiles.filter(f=>SIV_RE.test(f.name)&&/\.xlsm$/i.test(f.name));
+  if(!c.length)c=dirFiles.filter(f=>SIV_RE.test(f.name));
+  if(!c.length)return false;
+  let best=null,bf=null;
+  for(const h of c){const f=await h.getFile();if(!bf||f.lastModified>bf.lastModified){best=h;bf=f}}
+  $('#fileSel').value=String(dirFiles.indexOf(best));
+  await loadBuffer(await bf.arrayBuffer(),best.name);
+  return true;
+}
+$('#btnDir').onclick=async()=>{
+  if(!window.showDirectoryPicker){setMsg('Trình duyệt này không hỗ trợ chọn thư mục. Hãy dùng nút "Chọn file Excel".','err');return}
+  try{dirH=await window.showDirectoryPicker({mode:'readwrite'});await idbSet('dir',dirH);await listDir(dirH,true)}
+  catch(e){if(e.name!=='AbortError')setMsg('Không mở được thư mục: '+e.message,'err')}
+};
+$('#btnReopen').onclick=async()=>{
+  try{const p=await dirH.requestPermission({mode:'readwrite'});if(p==='granted'){await listDir(dirH,true);$('#btnReopen').classList.add('hide')}else setMsg('Chưa được cấp quyền thư mục.','err')}
+  catch(e){setMsg('Không mở lại được thư mục: '+e.message,'err')}
+};
+$('#fileSel').onchange=async e=>{
+  const f=dirFiles[+e.target.value];if(!f)return;
+  try{const file=await f.getFile();await loadBuffer(await file.arrayBuffer(),f.name)}catch(err){setMsg('Không đọc được file: '+err.message,'err')}
+};
+$('#btnFile').onclick=()=>$('#fileIn').click();
+$('#fileIn').onchange=async e=>{const f=e.target.files[0];if(f)await loadBuffer(await f.arrayBuffer(),f.name)};
+(async()=>{
+  try{
+    if(!window.showDirectoryPicker)return;
+    const h=await idbGet('dir');if(!h){if(window.BT_API)BT_API.restoreSaved(false);return}
+    dirH=h;
+    const p=await h.queryPermission({mode:'read'});
+    if(p==='granted')await listDir(h);
+    else{$('#btnReopen').textContent='Mở lại thư mục: '+h.name;$('#btnReopen').classList.remove('hide');if(window.BT_API)BT_API.restoreSaved(false)}
+  }catch(e){}
+})();
+
+/* ---------- part 2 ---------- */
+function oosCount(r,code){
+  let n=0;
+  [G3,GP].forEach(g=>METRICS.forEach(([nm,o,si])=>{
+    const j=judge(r[g+o],specOf(code,si),o===6);if(j==='low'||j==='high')n++;
+  }));
+  return n;
+}
+function refreshList(){
+  selRow=null;$('#prevMsg').textContent='';document.dispatchEvent(new CustomEvent('qa-batch-changed'));
+  const code=key($('#code').value),bf=key($('#batch').value).toLowerCase();
+  const L=$('#blist'),M=$('#listMsg');
+  if(!QC.length){L.innerHTML='';M.textContent='Hãy nạp file ở Phần 1.';curList=[];return}
+  if(!code){L.innerHTML='';M.textContent='Nhập mã sản phẩm để liệt kê các batch.';curList=[];return}
+  const all=QC.filter(x=>key(x.r[2])===code);
+  curList=all.filter(x=>!bf||key(x.r[1]).toLowerCase().includes(bf));
+  if(!all.length){L.innerHTML='';M.textContent='Không có batch nào của mã '+code+'.';return}
+  M.textContent='Mã '+code+': '+all.length+' batch'+(bf?', hiển thị '+curList.length+' theo bộ lọc':'')+'. Chạm để chọn.';
+  L.innerHTML=curList.slice().reverse().map(x=>{
+    const n=oosCount(x.r,code);
+    return '<button class="bitem" data-row="'+x.row+'"><span><b>'+esc(x.r[1])+'</b> · '+fmt(x.r[4])+(x.r[0]?' · PO '+esc(x.r[0]):'')+'</span><span class="tag'+(n?' bad':'')+'">'+(n?n+' out spec':'đạt')+'</span></button>';
+  }).join('');
+  L.querySelectorAll('.bitem').forEach(b=>b.onclick=()=>pick(+b.dataset.row));
+  const same=curList.filter(x=>bf&&key(x.r[1]).toLowerCase()===bf);
+  if(same.length===1)pick(same[0].row);
+  else if(curList.length===1)pick(curList[0].row);
+}
+function pick(row){
+  selRow=row;document.dispatchEvent(new CustomEvent('qa-batch-changed'));
+  document.querySelectorAll('.bitem').forEach(b=>b.classList.toggle('sel',+b.dataset.row===row));
+}
+$('#code').oninput=refreshList;$('#batch').oninput=refreshList;
+window.QA_GET=()=>{const x=selRow!=null?QC.find(q=>q.row===selRow):null;return {code:key($('#code').value),batch:x?key(x.r[1]):$('#batch').value.trim()}};
+
+$('#btnPrev').onclick=()=>{
+  const pm=$('#prevMsg');pm.className='msg err';
+  if(!QC.length){pm.textContent='Chưa nạp file.';return}
+  if(!key($('#code').value)){pm.textContent='Nhập mã sản phẩm.';return}
+  if(selRow==null){pm.textContent=curList.length>1?'Có '+curList.length+' batch, hãy chọn một dòng trong danh sách.':'Không tìm thấy batch.';return}
+  pm.textContent='';render(QC.find(x=>x.row===selRow));
+  $('#out').classList.remove('hide');$('#p3').scrollIntoView({behavior:'smooth'});
+};
+
+/* ---------- parts 3 & 4 ---------- */
+function render(x){
+  const r=x.r,code=key(r[2]);
+  const kv=(k,v)=>'<div><small>'+k+'</small><b>'+esc(fmt(v))+'</b></div>';
+  const res=g=>METRICS.map(([nm,o,si])=>{
+    const v=r[g+o],sp=specOf(code,si),j=judge(v,sp,o===6);
+    return {nm,v,sp,j};
+  });
+  const a3=res(G3),ap=res(GP);
+  const cell=t=>'<td class="num '+((t.j==='low'||t.j==='high')?'bad':'')+'" title="'+esc(specTxt(t.sp))+'">'+esc(fmt(t.v))+((t.j==='low')?' ▼':(t.j==='high')?' ▲':'')+'</td>';
+  $('#m1').innerHTML='<h3>Mục 1 · Thông tin batch và kết quả</h3>'+
+    '<div class="kv">'+kv('Process order',r[0])+kv('Mã sản phẩm',r[2])+kv('Batch',r[1])+kv('MFG. Date',r[4])+kv('Mô tả',r[5])+kv('Khách hàng',r[22])+'</div>'+
+    '<div class="scroll" style="margin-top:10px"><table><tr><th>Chỉ tiêu</th><th>3RM</th><th>Premix</th><th>Spec</th></tr>'+
+    a3.map((t,i)=>'<tr><td>'+t.nm+'</td>'+cell(t)+cell(ap[i])+'<td class="nospec">'+specTxt(t.sp)+'</td></tr>').join('')+'</table></div>'+
+    '<div class="msg">Ô đỏ là ngoài spec (▼ thấp, ▲ cao).</div>';
+
+  const temps=[27,29,31,33].map((c,i)=>'<tr><td>Lần '+(i+1)+'</td><td class="num">'+esc(fmt(r[c]))+'</td><td class="num">'+esc(fmt(r[c+1]))+'</td></tr>').join('');
+  const fm=[35,36,37,38,39,40,41,42].map(c=>kv(['Grinding medium','Reducer','Claytone AF','Aerosil 300','Pigment white','Pigment','Compound','Blend'][c-35],r[c])).join('');
+  const bt=[43,44,45,46,47,48].map(c=>kv(['Batch grinding med','Batch reducer','Batch claytone','Batch aerosil','Batch pigment','Batch size'][c-43],r[c])).join('');
+  $('#m2').innerHTML='<h3>Mục 2 · Line và thời gian</h3>'+
+    '<div class="kv">'+kv('Mixer line',r[25])+kv('Mixer total time',r[26])+kv('3RM line',r[23])+kv('3RM total time',r[24])+'</div>'+
+    '<div class="scroll" style="margin-top:10px"><table><tr><th>Nghiền</th><th>Temp</th><th>Bar</th></tr>'+temps+'</table></div>'+
+    '<h3 style="margin-top:12px">Công thức sử dụng</h3><div class="kv">'+fm+'</div>'+
+    '<h3 style="margin-top:12px">Batch sử dụng</h3><div class="kv">'+bt+'</div>';
+
+  const adj=(t,v)=>'<div class="adj"><small>'+t+'</small>'+(v==null||v===''?'—':esc(String(v)))+'</div>';
+  $('#m3').innerHTML='<h3>Mục 3 · Thông tin điều chỉnh</h3>'+adj('Điều chỉnh 1 (cột AZ)',r[51])+adj('Điều chỉnh 2 (cột BA)',r[52])+adj('Điều chỉnh 3 (cột BB)',r[53]);
+
+  const sr=SPEC.get(code);
+  if(!sr){$('#s1').innerHTML='<h3>Mục 1 · Spec (sheet DATA)</h3><div class="msg err">Mã '+esc(code)+' chưa có trong sheet DATA.</div>'}
+  else $('#s1').innerHTML='<h3>Mục 1 · Spec (sheet DATA)</h3><div class="msg" style="margin:0 0 8px">'+esc(fmt(sr[3]))+' · SAP '+esc(fmt(sr[1]))+'</div>'+
+    '<div class="scroll"><table><tr><th>Chỉ tiêu</th><th>Cận dưới</th><th>Cận trên</th></tr>'+
+    SPEC_ALL.map(([n,i])=>{const sp=specOf(code,i);return '<tr><td>'+n+'</td><td class="num">'+(sp&&sp.lo!=null?sp.lo:'—')+'</td><td class="num">'+(sp&&sp.hi!=null?sp.hi:'—')+'</td></tr>'}).join('')+'</table></div>';
+
+  const items=[],texts=[];
+  [['3RM',a3],['Premix',ap]].forEach(([g,arr])=>arr.forEach(t=>{
+    if(t.j==='low'||t.j==='high')items.push('<li><b>'+g+' · '+t.nm+'</b> = <span class="bad" style="padding:1px 6px;border-radius:4px">'+esc(fmt(t.v))+'</span> · spec '+specTxt(t.sp)+' · '+(t.j==='low'?'thấp hơn cận dưới':'cao hơn cận trên')+'</li>');
+    else if(t.j==='text')texts.push(g+' · '+t.nm+': "'+fmt(t.v)+'"');
+  }));
+  $('#s2').innerHTML='<h3>Mục 2 · Thông số out of spec</h3>'+
+    (!sr?'<div class="msg">Không có spec để so sánh.</div>':
+      items.length?'<ul class="oos">'+items.join('')+'</ul>':'<div class="good"><b>Tất cả thông số có spec đều đạt.</b></div>')+
+    (texts.length?'<div class="msg">Không so sánh được (giá trị dạng chữ): '+esc(texts.join('; '))+'</div>':'');
+}
+
+</script>
+<script>
+/* ===== QC_445730_APP ===== */
+(function(){
+
+// ===================== CẤU HÌNH =====================
+const OUTPUT_SUBFOLDER = "output";
+const SHEET_QC = "QC Check";
+const COL_BATCH = 2, COL_SAP = 3, COL_CODE = 4, COL_DATE = 5; // B, C, D, E (A=1)
+const STAT_COLS = [7,8,9,10,11,12]; // G..L : các cột kết quả đo để thống kê
+const BAD_COL = 10, BAD_LIMIT = 2.4; // J : NPIRI Backgr. > 2.4 -> tô đỏ
+const FILE_PATTERNS = [/445730.*QC.*DATA.*\.xls[mx]$/i, /QC.*DATA.*\.xls[mx]$/i, /DATA.*\.xls[mx]$/i];
+
+// ===================== ZIP (không cần thư viện) =====================
+const CRC_T = (()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC_T[(c^u8[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+async function streamBytes(u8, stream){
+  const s = new Blob([u8]).stream().pipeThrough(stream);
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+const inflateRaw = u8 => streamBytes(u8, new DecompressionStream("deflate-raw"));
+const deflateRaw = u8 => streamBytes(u8, new CompressionStream("deflate-raw"));
+
+function readZip(buf){
+  const u8=new Uint8Array(buf), dv=new DataView(buf);
+  let e=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-70000);i--){ if(dv.getUint32(i,true)===0x06054b50){e=i;break} }
+  if(e<0) throw new Error("File không phải định dạng zip/Office hợp lệ.");
+  const count=dv.getUint16(e+10,true); let p=dv.getUint32(e+16,true);
+  const td=new TextDecoder(); const entries=new Map();
+  for(let i=0;i<count;i++){
+    if(dv.getUint32(p,true)!==0x02014b50) throw new Error("Zip bị lỗi.");
+    const nl=dv.getUint16(p+28,true), el=dv.getUint16(p+30,true), cl=dv.getUint16(p+32,true);
+    const ent={
+      method:dv.getUint16(p+10,true), csize:dv.getUint32(p+20,true), off:dv.getUint32(p+42,true),
+      name:td.decode(u8.slice(p+46,p+46+nl))
+    };
+    const lnl=dv.getUint16(ent.off+26,true), lel=dv.getUint16(ent.off+28,true);
+    const ds=ent.off+30+lnl+lel; ent.raw=u8.slice(ds,ds+ent.csize);
+    entries.set(ent.name,ent); p+=46+nl+el+cl;
+  }
+  return entries;
+}
+async function zipGet(entries,name){
+  const e=entries.get(name); if(!e) return null;
+  return e.method===0?e.raw:await inflateRaw(e.raw);
+}
+async function zipGetText(entries,name){const b=await zipGet(entries,name);return b?new TextDecoder().decode(b):null}
+
+// Tạo zip mới từ danh sách {name, data(Uint8Array)}
+async function makeZip(files, mime){
+  const chunks=[], central=[]; let offset=0;
+  const w16=(a,v)=>a.push(v&255,(v>>8)&255), w32=(a,v)=>a.push(v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255);
+  const now=new Date(); const dtime=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1);
+  const ddate=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+  const enc=new TextEncoder();
+  for(const f of files){
+    const nameB=enc.encode(f.name), crc=crc32(f.data), usize=f.data.length;
+    const data=await deflateRaw(f.data), csize=data.length;
+    const h=[]; w32(h,0x04034b50); w16(h,20); w16(h,0x0800); w16(h,8); w16(h,dtime); w16(h,ddate);
+    w32(h,crc); w32(h,csize); w32(h,usize); w16(h,nameB.length); w16(h,0);
+    const hb=new Uint8Array(h); chunks.push(hb,nameB,data);
+    const c=[]; w32(c,0x02014b50); w16(c,20); w16(c,20); w16(c,0x0800); w16(c,8); w16(c,dtime); w16(c,ddate);
+    w32(c,crc); w32(c,csize); w32(c,usize); w16(c,nameB.length); w16(c,0); w16(c,0); w16(c,0); w16(c,0); w32(c,0); w32(c,offset);
+    central.push(new Uint8Array(c),nameB);
+    offset+=hb.length+nameB.length+data.length;
+  }
+  let csz=0; for(const c of central) csz+=c.length;
+  const end=[]; w32(end,0x06054b50); w16(end,0); w16(end,0); w16(end,files.length); w16(end,files.length); w32(end,csz); w32(end,offset); w16(end,0);
+  return new Blob([...chunks,...central,new Uint8Array(end)],{type:mime});
+}
+
+// ===================== ĐỌC EXCEL =====================
+function colToNum(s){let n=0;for(const ch of s)n=n*26+(ch.charCodeAt(0)-64);return n}
+function numToCol(n){let s="";while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+const parseXml=t=>new DOMParser().parseFromString(t,"application/xml");
+function textOf(el){ // gộp <t>, bỏ phần phiên âm <rPh>
+  let out=""; for(const t of el.getElementsByTagName("t")){ if(t.parentNode.nodeName==="rPh") continue; out+=t.textContent } return out;
+}
+
+async function loadQC(file){
+  const entries=readZip(await file.arrayBuffer());
+  const ss=[]; const sst=await zipGetText(entries,"xl/sharedStrings.xml");
+  if(sst){ for(const si of parseXml(sst).getElementsByTagName("si")) ss.push(textOf(si)) }
+  const wb=parseXml(await zipGetText(entries,"xl/workbook.xml"));
+  const rels=parseXml(await zipGetText(entries,"xl/_rels/workbook.xml.rels"));
+  const rid={}; for(const r of rels.getElementsByTagName("Relationship")) rid[r.getAttribute("Id")]=r.getAttribute("Target");
+  let path=null;
+  for(const s of wb.getElementsByTagName("sheet")){
+    if(s.getAttribute("name").trim().toLowerCase()===SHEET_QC.toLowerCase()){
+      const t=rid[s.getAttribute("r:id")].replace(/^\//,""); path=t.startsWith("xl/")?t:"xl/"+t;
+    }
+  }
+  if(!path) throw new Error("Không tìm thấy sheet '"+SHEET_QC+"' trong file DATA.");
+
+  // styles: numFmt của từng xf (để hiển thị đúng ngày / số lẻ)
+  const stylesBytes=await zipGet(entries,"xl/styles.xml");
+  const stDoc=parseXml(new TextDecoder().decode(stylesBytes));
+  const fmts={}; for(const n of stDoc.getElementsByTagName("numFmt")) fmts[n.getAttribute("numFmtId")]=n.getAttribute("formatCode");
+  const cx=stDoc.getElementsByTagName("cellXfs")[0];
+  const xfFmt=[...cx.children].map(x=>{const id=x.getAttribute("numFmtId")||"0"; return {id:+id,code:fmts[id]||null}});
+
+  const doc=parseXml(await zipGetText(entries,path));
+  // cột
+  const cols=[]; for(const c of doc.getElementsByTagName("col")) cols.push({min:+c.getAttribute("min"),max:+c.getAttribute("max"),width:c.getAttribute("width"),style:c.getAttribute("style"),customWidth:c.getAttribute("customWidth"),hidden:c.getAttribute("hidden")});
+  // dòng
+  const rows=new Map(); let lastHdrCol=0;
+  for(const r of doc.getElementsByTagName("row")){
+    const rn=+r.getAttribute("r"); const cells=new Map();
+    for(const c of r.children){
+      if(c.nodeName!=="c") continue;
+      const m=/^([A-Z]+)(\d+)$/.exec(c.getAttribute("r")); const col=colToNum(m[1]);
+      const t=c.getAttribute("t"), s=c.getAttribute("s"); const v=c.getElementsByTagName("v")[0];
+      let kind=null,val=null;
+      if(t==="inlineStr"){kind="s";val=textOf(c)}
+      else if(v&&v.textContent!==""){
+        if(t==="s"){kind="s";val=ss[+v.textContent]}
+        else if(t==="str"){kind="s";val=v.textContent}
+        else if(t==="e"){kind="e";val=v.textContent}
+        else if(t==="b"){kind="b";val=v.textContent}
+        else {kind="n";val=v.textContent}
+      }
+      cells.set(col,{s:s,kind,val,num:kind==="n"?parseFloat(val):null});
+      if(rn===1&&kind&&val!=="") lastHdrCol=Math.max(lastHdrCol,col);
+    }
+    rows.set(rn,{n:rn,ht:r.getAttribute("ht"),custH:r.getAttribute("customHeight"),s:r.getAttribute("s"),custF:r.getAttribute("customFormat"),cells});
+  }
+  if(!rows.has(1)) throw new Error("Sheet QC Check không có dòng tiêu đề.");
+  const maxCol=lastHdrCol||61;
+  let maxRow=0; for(const k of rows.keys()) maxRow=Math.max(maxRow,k);
+  // vị trí dxf "đỏ" (cận trên NPIRI) lấy nguyên từ file gốc
+  const sheetXml=await zipGetText(entries,path);
+  const mDxf=/<conditionalFormatting sqref="J2:J[^"]*"><cfRule type="cellIs" dxfId="(\d+)"/.exec(sheetXml);
+  const themeBytes=await zipGet(entries,"xl/theme/theme1.xml");
+  return {rows,cols,maxCol,maxRow,xfFmt,stylesBytes,themeBytes,badDxf:mDxf?mDxf[1]:null};
+}
+
+// ===================== TIỆN ÍCH GIÁ TRỊ =====================
+function normCode(v){ if(v===null||v===undefined) return ""; return String(v).trim().toUpperCase().replace(/\.0$/,"") }
+const p2=x=>String(x).padStart(2,"0");
+function serialToDate(n){ const d=new Date(Date.UTC(1899,11,30)+Math.floor(n)*86400000); return p2(d.getUTCDate())+"/"+p2(d.getUTCMonth()+1)+"/"+d.getUTCFullYear() }
+function parseDMY(s){
+  const m=/^\s*(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})\s*$/.exec(s); if(!m) return null;
+  let y=+m[3]; if(y<100) y+=2000;
+  const t=Date.UTC(y,+m[2]-1,+m[1]); const d=new Date(t);
+  if(d.getUTCDate()!==+m[1]||d.getUTCMonth()!==+m[2]-1) return null;
+  return Math.round(t/86400000)+25569;
+}
+function isDateXf(f){
+  if(!f) return false;
+  if((f.id>=14&&f.id<=22)||(f.id>=45&&f.id<=47)) return true;
+  if(!f.code) return false;
+  const c=f.code.replace(/\[[^\]]*\]/g,"").replace(/"[^"]*"/g,"").replace(/\\./g,"");
+  return /[dy]/i.test(c);
+}
+function decimalsOf(f){
+  if(!f||!f.code) return f&&f.id===1?0:f&&f.id===2?2:null;
+  const c=f.code.split(";")[0];
+  if(/general/i.test(c)) return null;
+  const m=/0\.(0+)/.exec(c); if(m) return m[1].length;
+  if(/0/.test(c)) return 0;
+  return null;
+}
+function fmtCell(model,cell){
+  if(!cell||cell.kind===null) return "";
+  if(cell.kind==="e") return cell.val;
+  if(cell.kind==="b") return cell.val==="1"?"TRUE":"FALSE";
+  if(cell.kind==="s") return cell.val;
+  const f=model.xfFmt[+cell.s||0]; const n=cell.num;
+  if(isDateXf(f)) return serialToDate(n);
+  const d=decimalsOf(f);
+  if(d!==null) return n.toFixed(d);
+  return Number.isInteger(n)?String(n):String(+n.toPrecision(7));
+}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const xmlSafe=s=>esc(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");
+
+// ===================== LỌC DỮ LIỆU =====================
+function runFilter(model,code,batchText,dateText){
+  const target=normCode(code);
+  let list=[];
+  for(const [rn,row] of model.rows){
+    if(rn===1) continue;
+    const sap=row.cells.get(COL_SAP), cd=row.cells.get(COL_CODE);
+    if(normCode(sap&&sap.val)===target||normCode(cd&&cd.val)===target) list.push(row);
+  }
+  const total=list.length;
+  const info={total,notes:[]};
+  const toks=batchText.split(/[,;\s]+/).map(s=>s.trim().toUpperCase()).filter(Boolean);
+  if(toks.length){
+    const bOf=r=>{const c=r.cells.get(COL_BATCH);return c&&c.val!=null?String(c.val).trim().toUpperCase():""};
+    let ex=list.filter(r=>toks.includes(bOf(r)));
+    if(ex.length) list=ex;
+    else { list=list.filter(r=>toks.some(t=>bOf(r).includes(t))); if(list.length) info.notes.push("không có batch trùng khớp tuyệt đối, đang hiển thị batch chứa chuỗi đã nhập") }
+  }
+  if(dateText.trim()){
+    const ser=parseDMY(dateText);
+    if(ser===null){ info.badDate=true }
+    else list=list.filter(r=>{const c=r.cells.get(COL_DATE);return c&&c.kind==="n"&&Math.floor(c.num)===ser});
+  }
+  return {rows:list,info};
+}
+
+// ===================== XUẤT EXCEL (giữ nguyên style sheet gốc) =====================
+async function buildXlsx(model,rowsSel){
+  const M=model.maxCol, n=rowsSel.length+1;
+  const cellXml=(ref,c)=>{
+    const s=c.s!=null?' s="'+c.s+'"':"";
+    if(c.kind===null) return '<c r="'+ref+'"'+s+'/>';
+    if(c.kind==="s") return '<c r="'+ref+'"'+s+' t="inlineStr"><is><t xml:space="preserve">'+xmlSafe(c.val)+'</t></is></c>';
+    if(c.kind==="e") return '<c r="'+ref+'"'+s+' t="e"><v>'+xmlSafe(c.val)+'</v></c>';
+    if(c.kind==="b") return '<c r="'+ref+'"'+s+' t="b"><v>'+c.val+'</v></c>';
+    return '<c r="'+ref+'"'+s+'><v>'+c.val+'</v></c>';
+  };
+  const rowXml=(row,newN)=>{
+    let a='<row r="'+newN+'"'+(row.ht?' ht="'+row.ht+'"':"")+(row.custH?' customHeight="1"':"")+(row.s?' s="'+row.s+'"':"")+(row.custF?' customFormat="1"':"")+'>';
+    for(let c=1;c<=M;c++){const cell=row.cells.get(c); if(cell) a+=cellXml(numToCol(c)+newN,cell)}
+    return a+'</row>';
+  };
+  let sd=rowXml(model.rows.get(1),1);
+  rowsSel.forEach((r,i)=>{sd+=rowXml(r,i+2)});
+  let cols="";
+  for(const c of model.cols){
+    if(c.min>M) continue;
+    cols+='<col min="'+c.min+'" max="'+Math.min(c.max,M)+'" width="'+c.width+'"'+(c.style?' style="'+c.style+'"':"")+(c.customWidth?' customWidth="1"':"")+(c.hidden==="1"?' hidden="1"':"")+'/>';
+  }
+  const last=numToCol(M);
+  let cf="";
+  if(model.badDxf&&n>=2) cf='<conditionalFormatting sqref="'+numToCol(BAD_COL)+'2:'+numToCol(BAD_COL)+n+'"><cfRule type="cellIs" dxfId="'+model.badDxf+'" priority="1" operator="greaterThan"><formula>'+BAD_LIMIT+'</formula></cfRule></conditionalFormatting>';
+  const sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
+    '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:'+last+n+'"/>'+
+    '<sheetViews><sheetView tabSelected="1" zoomScale="70" zoomScaleNormal="70" workbookViewId="0"><pane xSplit="4" ySplit="1" topLeftCell="E2" activePane="bottomRight" state="frozen"/><selection pane="topRight" activeCell="E1" sqref="E1"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/><selection pane="bottomRight" activeCell="E2" sqref="E2"/></sheetView></sheetViews>'+
+    '<sheetFormatPr defaultColWidth="8.85546875" defaultRowHeight="23.25"/>'+
+    '<cols>'+cols+'</cols><sheetData>'+sd+'</sheetData><autoFilter ref="A1:'+last+n+'"/>'+cf+
+    '<printOptions horizontalCentered="1"/><pageMargins left="0.39370078740157483" right="0.39370078740157483" top="0.39370078740157483" bottom="0.39370078740157483" header="0" footer="0"/><pageSetup paperSize="9" orientation="landscape" fitToHeight="0"/></worksheet>';
+  const NS='xmlns="http://schemas.openxmlformats.org/package/2006/relationships"';
+  const REL="http://schemas.openxmlformats.org/officeDocument/2006/relationships/";
+  const hasTheme=!!model.themeBytes;
+  const enc=s=>new TextEncoder().encode(s);
+  const files=[
+    {name:"[Content_Types].xml",data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+(hasTheme?'<Override PartName="/xl/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>':'')+'</Types>')},
+    {name:"_rels/.rels",data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships '+NS+'><Relationship Id="rId1" Type="'+REL+'officeDocument" Target="xl/workbook.xml"/></Relationships>')},
+    {name:"xl/workbook.xml",data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="'+REL.slice(0,-1)+'"><bookViews><workbookView activeTab="0"/></bookViews><sheets><sheet name="QC Check" sheetId="1" r:id="rId1"/></sheets></workbook>')},
+    {name:"xl/_rels/workbook.xml.rels",data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships '+NS+'><Relationship Id="rId1" Type="'+REL+'worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+REL+'styles" Target="styles.xml"/>'+(hasTheme?'<Relationship Id="rId3" Type="'+REL+'theme" Target="theme/theme1.xml"/>':'')+'</Relationships>')},
+    {name:"xl/styles.xml",data:model.stylesBytes},
+    {name:"xl/worksheets/sheet1.xml",data:enc(sheet)},
+  ];
+  if(hasTheme) files.push({name:"xl/theme/theme1.xml",data:model.themeBytes});
+  return makeZip(files,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+}
+
+// ===================== LƯU THƯ MỤC MẶC ĐỊNH (IndexedDB) =====================
+const idb=()=>new Promise((res,rej)=>{const q=indexedDB.open("qc_app",1);q.onupgradeneeded=()=>q.result.createObjectStore("kv");q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+async function kvGet(k){try{const d=await idb();return await new Promise(r=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}catch(e){return null}}
+async function kvSet(k,v){try{const d=await idb();await new Promise(r=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=r;t.onerror=r})}catch(e){}}
+
+// ===================== GIAO DIỆN =====================
+const $=id=>document.getElementById("qc_"+id);
+const src=id=>document.getElementById(id);
+const state={dir:null,dataFile:null,model:null,modelKey:null,result:null};
+const supportsDir="showDirectoryPicker" in window;
+
+function msg(text,cls){const m=$("msg");m.textContent=text||"";m.className="msg "+(cls||"")}
+function setName(file){const el=$("dataName");el.textContent=file?file.name:"Chưa có";el.classList.toggle("ok",!!file)}
+
+function setShared(){
+  const s=window.QA_SHARED; if(!s) return;
+  state.dataFile={name:s.name,size:s.size,lastModified:s.ver,arrayBuffer:()=>Promise.resolve(s.buf)};
+  state.model=null; setName(state.dataFile); search();
+}
+document.addEventListener("qa-file-loaded",setShared);
+
+async function getModel(){
+  if(!state.dataFile) throw new Error("Chưa có file: hãy nạp file ở Phần 1.");
+  const key=state.dataFile.name+"|"+state.dataFile.size+"|"+state.dataFile.lastModified;
+  if(!state.model||state.modelKey!==key){ msg("Đang đọc file DATA…"); state.model=await loadQC(state.dataFile); state.modelKey=key; msg("") }
+  return state.model;
+}
+
+function renderPreview(model,res,code){
+  const {rows,info}=res; const M=model.maxCol;
+  const parts=["Mã: <b>"+esc(code)+"</b> – tìm thấy <b>"+info.total+"</b> batch trong sheet QC Check"];
+  if(rows.length!==info.total) parts.push("đang hiển thị <b>"+rows.length+"</b> sau khi lọc");
+  let html=parts.join(" | ");
+  if(rows.length){ const d=rows[0].cells.get(6); if(d&&d.val) html+="<br>Description: <b>"+esc(d.val)+"</b>" }
+  for(const n of info.notes) html+='<br><span style="color:#8a5a00">Lưu ý: '+esc(n)+'.</span>';
+  if(info.badDate) html+='<br><span style="color:#b3261e">Start Date không đúng định dạng dd/mm/yyyy – bỏ qua bộ lọc ngày.</span>';
+  $("pvInfo").innerHTML=html;
+  if(!rows.length){ $("pvWrap").style.display="none"; $("pvTools").style.display="none"; $("pvStats").innerHTML=""; return }
+  // cột hiển thị
+  const hide=$("hideEmpty").checked; const show=[];
+  for(let c=1;c<=M;c++){
+    if(!hide||c<=6){show.push(c);continue}
+    if(rows.some(r=>{const x=r.cells.get(c);return x&&x.kind!==null&&x.val!==""})) show.push(c);
+  }
+  const hdr=model.rows.get(1);
+  let th='<tr><th class="idx">#</th>'+show.map(c=>"<th>"+esc(fmtCell(model,hdr.cells.get(c)))+"</th>").join("")+"</tr>";
+  $("pvTable").tHead.innerHTML=th;
+  let tb="";
+  rows.forEach((r,i)=>{
+    tb+='<tr><td class="idx">'+(i+1)+"</td>";
+    for(const c of show){
+      const cell=r.cells.get(c); const txt=fmtCell(model,cell);
+      let cls=(cell&&cell.kind==="s"&&txt.length>14)?"l":"";
+      if(c===BAD_COL&&cell&&cell.kind==="n"&&cell.num>BAD_LIMIT) cls+=" bad";
+      tb+="<td"+(cls?' class="'+cls.trim()+'"':"")+">"+esc(txt).replace(/\n/g," / ")+"</td>";
+    }
+    tb+="</tr>";
+  });
+  $("pvTable").tBodies[0].innerHTML=tb;
+  $("pvWrap").style.display=""; $("pvTools").style.display="";
+  // thống kê
+  let st='<div class="big" style="margin-top:10px">Thống kê các cột kết quả (chỉ tính ô có giá trị số):</div><table class="st"><thead><tr><th></th>'+STAT_COLS.map(c=>"<th>"+esc(fmtCell(model,hdr.cells.get(c)).replace(/\n/g," "))+"</th>").join("")+"</tr></thead><tbody>";
+  const stats=STAT_COLS.map(c=>{
+    const v=rows.map(r=>{const x=r.cells.get(c);return x&&x.kind==="n"?x.num:null}).filter(x=>x!==null);
+    return v.length?{n:v.length,min:Math.min(...v),max:Math.max(...v),avg:v.reduce((a,b)=>a+b,0)/v.length}:null;
+  });
+  const f=x=>x===null||x===undefined?"—":(Math.abs(x)>=1000?x.toFixed(0):Math.abs(x)>=100?x.toFixed(1):x.toFixed(2));
+  for(const [lab,k] of [["Min","min"],["Trung bình","avg"],["Max","max"],["Số mẫu","n"]])
+    st+="<tr><th>"+lab+"</th>"+stats.map(s=>"<td>"+(s?(k==="n"?s.n:f(s[k])):"—")+"</td>").join("")+"</tr>";
+  $("pvStats").innerHTML=st+"</tbody></table>";
+}
+
+async function search(){
+  try{
+    const code=src("code").value.trim();
+    state.result=null; $("btnExport").disabled=true;
+    if(!code){ $("pvInfo").textContent="—"; $("pvWrap").style.display="none"; $("pvTools").style.display="none"; $("pvStats").innerHTML=""; return }
+    const model=await getModel();
+    const res=runFilter(model,code,src("batch").value,"");
+    if(!res.info.total){
+      $("pvInfo").textContent="Không tìm thấy mã SP '"+code+"' trong sheet '"+SHEET_QC+"'.";
+      $("pvWrap").style.display="none"; $("pvTools").style.display="none"; $("pvStats").innerHTML=""; return;
+    }
+    state.result={code,res}; renderPreview(model,res,code);
+    $("btnExport").disabled=!res.rows.length;
+    if(!res.rows.length) msg("Không có batch nào khớp với bộ lọc Batch / Start Date đã nhập.","warn"); else msg("");
+  }catch(e){ msg(e.message,"err"); $("pvInfo").textContent="—" }
+}
+$("hideEmpty").onchange=()=>{ if(state.result) renderPreview(state.model,state.result.res,state.result.code) };
+let timer=null; const deb=()=>{clearTimeout(timer);timer=setTimeout(()=>search(false),350)};
+for(const id of ["code","batch"]){
+  src(id).addEventListener("input",deb);
+  src(id).addEventListener("keydown",e=>{if(e.key==="Enter"){clearTimeout(timer);search()}});
+}
+
+function safe(s){return String(s).replace(/[\\/:*?"<>|\s]+/g,"_").replace(/^_+|_+$/g,"")}
+$("btnExport").onclick=async()=>{
+  try{
+    clearTimeout(timer);
+    await search();
+    if(!state.result||!state.result.res.rows.length) throw new Error("Không có dữ liệu để xuất.");
+    msg("Đang tạo file Excel…");
+    const {code,res}=state.result;
+    const blob=await buildXlsx(state.model,res.rows);
+    let name="QC_"+safe(code);
+    if(src("batch").value.trim()) name+="_"+safe(src("batch").value.trim().replace(/[,;\s]+/g,"-"));
+    name+=".xlsx";
+    if(state.dir){
+      try{
+        const out=await state.dir.getDirectoryHandle(OUTPUT_SUBFOLDER,{create:true});
+        const fh=await out.getFileHandle(name,{create:true}); const w=await fh.createWritable(); await w.write(blob); await w.close();
+        msg("Đã lưu ("+res.rows.length+" batch): "+state.dir.name+"\\"+OUTPUT_SUBFOLDER+"\\"+name,"ok"); return;
+      }catch(e){ /* nếu không ghi được thì tải về */ }
+    }
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+    msg("Đã tạo file ("+res.rows.length+" batch) và tải về: "+name+" (thư mục Downloads).","ok");
+  }catch(e){msg(e.message,"err")}
+};
+
+(function init(){ setShared(); })();
+
+})();
+</script>
+<script>
+/* ===== TAB SWITCH ===== */
+(function(){
+  const btns=[...document.querySelectorAll(".tabbtn")],panes=[...document.querySelectorAll(".tabpane")];
+  const focusId={qm:"qm_code",qa:"code"};
+  function show(p,focus){
+    btns.forEach(b=>b.classList.toggle("active",b.dataset.tab===p));
+    panes.forEach(s=>s.hidden=(s.id!=="tab-"+p));
+    try{localStorage.setItem("bt_qm_qa_tab",p)}catch(e){}
+    if(focus){const c=document.getElementById(focusId[p]);if(c)c.focus()}
+  }
+  btns.forEach(b=>b.onclick=()=>show(b.dataset.tab,true));
+  let last=null;try{last=localStorage.getItem("bt_qm_qa_tab")}catch(e){}
+  if(last&&btns.some(b=>b.dataset.tab===last))show(last,false);
+})();
+</script>
+</body>
+</html>
